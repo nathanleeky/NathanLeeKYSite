@@ -746,39 +746,66 @@
     transform: translateX(3px);
   }
 
-  /* Writing section */
-  .writing-card {
+  /* Book promo section */
+  .book-section {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 60px 28px;
+  }
+
+  .book-promo {
     background: #1A2333;
     border-radius: 24px;
-    padding: 32px;
-    display: grid;
-    grid-template-columns: 110px 1fr;
-    gap: 28px;
-    align-items: center;
+    padding: 48px;
   }
 
-  .writing-card .section-eyebrow {
+  .book-promo .section-eyebrow {
     color: #2DD4BF;
-    margin-bottom: 8px;
   }
 
-  .writing-card h2 {
+  .book-promo .section-eyebrow::before {
+    background: #2DD4BF;
+  }
+
+  .book-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.6fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .book-info h2 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin-bottom: 16px;
     color: white;
-    font-size: 24px;
-    margin: 0 0 8px;
   }
 
-  .writing-card p {
-    color: rgba(255, 255, 255, 0.75);
-    font-size: 15px;
-    margin: 0 0 18px;
+  .book-subtitle {
+    font-size: 18px;
+    color: #2DD4BF;
+    font-weight: 600;
+    margin: 0 0 12px;
+  }
+
+  .book-desc {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .book-cta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
   }
 
   .btn-light {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 20px;
+    padding: 12px 22px;
     border-radius: 999px;
     font-size: 14px;
     font-weight: 600;
@@ -792,15 +819,16 @@
   }
 
   .book-cover {
-    width: 110px;
-    aspect-ratio: 2 / 3;
+    width: 180px;
+    height: 270px;
+    justify-self: center;
   }
 
   .book-cover img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 6px;
+    border-radius: 8px;
     display: block;
   }
 
@@ -953,6 +981,33 @@
       grid-template-columns: 1fr;
     }
 
+    .book-grid {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+
+    .book-info {
+      text-align: center;
+    }
+
+    .book-cta {
+      justify-content: center;
+    }
+
+    .book-cover {
+      width: 220px;
+      height: 330px;
+      margin-top: 32px;
+    }
+
+    .book-section {
+      padding: 60px 12px;
+    }
+
+    .book-promo {
+      padding: 40px 28px;
+    }
+
     nav > div {
       gap: 16px;
     }
@@ -1047,24 +1102,39 @@
       padding: 22px;
     }
 
-    .writing-card {
-      grid-template-columns: 80px 1fr;
-      gap: 18px;
-      padding: 22px;
-      align-items: start;
+    .book-section {
+      padding: 40px 12px;
+    }
+
+    .book-promo {
+      padding: 28px 20px;
+    }
+
+    .book-grid {
+      gap: 16px;
     }
 
     .book-cover {
-      width: 80px;
+      width: 140px;
+      height: 210px;
+      margin-top: 24px;
     }
 
-    .writing-card h2 {
-      font-size: 20px;
+    .book-info h2 {
+      font-size: 24px;
+    }
+
+    .book-subtitle {
+      font-size: 14px;
+    }
+
+    .book-desc {
+      font-size: 14px;
     }
 
     .btn-light {
-      padding: 9px 16px;
-      font-size: 13px;
+      padding: 10px 20px;
+      font-size: 12px;
     }
 
     .site-footer {
@@ -1325,20 +1395,24 @@
     </div>
   </section>
 
-  <!-- Writing Section -->
-  <section id="writing">
-    <div class="writing-card">
-      <div class="book-cover">
-        <img src="images/drawing-out-cover.jpg" alt="Cover of the book Drawing Out">
-      </div>
-      <div>
-        <div class="section-eyebrow">Writing</div>
-        <h2>Drawing Out</h2>
-        <p>Co-authored book on Moses and Old Testament law</p>
-        <a href="https://www.amazon.com/dp/194142225X" target="_blank" rel="noopener" class="btn-light">Get it on Amazon<span class="sr-only"> (opens in a new tab)</span></a>
+  <!-- Writing Section (Book Promo) -->
+  <div class="book-section" id="writing">
+    <div class="book-promo">
+      <div class="book-grid">
+        <div class="book-info">
+          <h2>Drawing Out</h2>
+          <p class="book-subtitle">Moses &amp; Old Testament Law</p>
+          <p class="book-desc">A book I co-authored on the life of Moses and the Old Testament Law, designed to give readers the background, context, and importance of the milestone events and narratives surrounding Israel's exodus and covenant.</p>
+          <div class="book-cta">
+            <a href="https://www.amazon.com/dp/194142225X" target="_blank" rel="noopener" class="btn-light">Get it on Amazon<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+        <div class="book-cover">
+          <img src="images/drawing-out-cover.jpg" alt="Drawing Out book cover">
+        </div>
       </div>
     </div>
-  </section>
+  </div>
 
   <!-- Philosophy Section -->
   <section id="philosophy">
