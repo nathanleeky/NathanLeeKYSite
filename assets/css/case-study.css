@@ -222,6 +222,10 @@ nav a:last-child {
   gap: 16px;
 }
 
+.kpi-row--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .kpi {
   background: #1A2333;
   border-radius: 10px;
@@ -327,6 +331,11 @@ nav a:last-child {
   height: 8px;
   border-radius: 2px;
   background: #2DD4BF;
+}
+
+.cs-list strong {
+  color: #1A1C1E;
+  font-weight: 600;
 }
 
 /* Two-column delivered/impact */
@@ -659,6 +668,7 @@ nav a:last-child {
   nav { flex-wrap: nowrap; }
 
   .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  .kpi-row--3 { grid-template-columns: repeat(3, 1fr); }
 
   .cs-split {
     grid-template-columns: 1fr;
@@ -679,6 +689,7 @@ nav a:last-child {
   .cs-hero h1 { font-size: 30px; }
 
   .kpi-row { gap: 10px; }
+  .kpi-row--3 { grid-template-columns: 1fr; }
   .kpi { padding: 16px 14px; }
   .kpi strong { font-size: 26px; }
   .kpi span { font-size: 12px; }
