@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nathan Lee | Enterprise Strategy &amp; Transformation</title>
 <meta name="description" content="I lead strategy and transformation work at a large bank. I build operating models, governance and tools that people use. Nashville area.">
+<link rel="canonical" href="https://nathanleeky.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nathanleeky.com/">
 <meta property="og:title" content="Nathan Lee | Strategy, Transformation &amp; Revenue Operations">
 <meta property="og:description" content="I lead strategy and transformation work at a large bank. I build operating models, governance and tools that people use.">
-<meta property="og:image" content="images/nathan-professional.jpg">
+<meta property="og:image" content="https://nathanleeky.com/images/nathan-professional.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -77,14 +80,12 @@
 
   .hero-image,
   .hero-text,
-  .congregate-cover,
   .book-cover {
     opacity: 0;
   }
 
   .hero-image.visible,
   .hero-text.visible,
-  .congregate-cover.visible,
   .book-cover.visible {
     animation: fadeInUp 0.6s ease-out forwards;
   }
@@ -392,8 +393,8 @@
     margin: 0 auto;
     padding: 0 28px;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
   }
 
   .stats {
@@ -413,7 +414,7 @@
   }
 
   .stat-label {
-    font-size: 14px;
+    font-size: 13px;
     color: rgba(255, 255, 255, 0.7);
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -598,7 +599,7 @@
 
   .tool-desc {
     font-size: 12px;
-    color: #9CA3AF;
+    color: #6B7280;
     margin: 0;
     line-height: 1.3;
   }
@@ -633,6 +634,11 @@
     margin-bottom: 24px;
   }
 
+  .about-text a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
   .quote-block {
     color: #6B7280;
     font-style: normal;
@@ -645,7 +651,14 @@
     line-height: 1.8;
   }
 
-  /* Work section */
+  /* Work section: case study cards */
+  .work-intro {
+    font-size: 16px;
+    color: #6B7280;
+    margin: 0 0 32px;
+    max-width: 640px;
+  }
+
   .work-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -659,601 +672,113 @@
     padding: 28px;
     display: flex;
     flex-direction: column;
+    transition: border-color 0.2s, box-shadow 0.2s;
   }
 
-  .work-year {
+  .work-card:hover {
+    border-color: #0F766E;
+    box-shadow: 0 6px 20px rgba(26, 35, 51, 0.08);
+  }
+
+  .work-eyebrow {
     font-size: 12px;
-    color: #9CA3AF;
+    color: #0F766E;
     text-transform: uppercase;
     letter-spacing: 1px;
-    margin-bottom: 8px;
-  }
-
-  .work-card h4 {
-    font-size: 18px;
-    margin-bottom: 16px;
-  }
-
-  .work-card p {
-    font-size: 14px;
-    color: #6B7280;
-    line-height: 1.6; /* v2 */
-    margin-bottom: 16px;
-    flex-grow: 1;
-  }
-
-  .work-result {
-    background: transparent;
-    border-left: none;
-    border-bottom: none;
-    padding: 0;
-    border-radius: 0;
-    font-size: 14px;
-    color: #0F766E;
     font-weight: 600;
+    margin: 0 0 10px;
   }
 
-  /* Timeline Layout */
-  .work-timeline {
-    position: relative;
-    padding: 40px 0;
-  }
-
-  .work-timeline::before {
-    content: '';
-    position: absolute;
-    left: calc(50% + 40px);
-    transform: translateX(-50%);
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: #E1E4EA;
-  }
-
-  .timeline-item {
-    margin-bottom: 60px;
-    position: relative;
-    min-height: 300px;
-  }
-
-  .timeline-item:last-child {
-    margin-bottom: 0;
-  }
-
-  .timeline-dot {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    top: 20px;
-    width: 44px;
-    height: 44px;
-    background: white;
-    border: 3px solid #0F766E;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    font-weight: 600;
-    color: #0F766E;
-    z-index: 2;
-  }
-
-  .timeline-item.visible .timeline-dot {
-    animation: scaleIn 0.6s ease-out forwards;
-  }
-
-  @keyframes scaleIn {
-    from {
-      transform: scale(0);
-      opacity: 0;
-    }
-    to {
-      transform: scale(1);
-      opacity: 1;
-    }
-  }
-
-  .timeline-content {
-    position: absolute;
-    width: calc(50% - 40px);
-    background: white;
-    border: 1px solid #E1E4EA;
-    border-radius: 8px;
-    padding: 28px;
-    opacity: 0;
-    top: 0;
-  }
-
-  .timeline-item:nth-child(odd) .timeline-content {
-    left: 0;
-  }
-
-  .timeline-item:nth-child(even) .timeline-content {
-    right: 0;
-  }
-
-  .timeline-item:nth-child(odd) .carousel-container {
-    right: 0;
-  }
-
-  .timeline-item:nth-child(even) .carousel-container {
-    left: 0;
-  }
-
-  /* Carousel styles */
-  .carousel-container {
-    position: absolute;
-    width: calc(50% - 40px);
-    background: #f9fafb;
-    border-radius: 8px;
-    overflow: hidden;
-    top: 0;
-  }
-
-  .carousel-wrapper {
-    position: relative;
-    overflow: hidden;
-    width: 100%;
-    min-height: 300px;
-  }
-
-  .carousel-slides {
-    display: flex;
-    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    width: 100%;
-  }
-
-  .carousel-slide {
-    min-width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #f9fafb;
-    padding: 20px;
-  }
-
-  .carousel-slide > div {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-  }
-
-  .carousel-slide img {
-    max-width: 100%;
-    max-height: 350px;
-    object-fit: contain;
-  }
-
-  .carousel-nav {
-    position: absolute;
-    bottom: 16px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 8px;
-    z-index: 5;
-  }
-
-  .carousel-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.5);
-    border: none;
-    cursor: pointer;
-    transition: all 0.3s;
-  }
-
-  .carousel-dot.active {
-    background: white;
-    width: 24px;
-    border-radius: 4px;
-  }
-
-  .carousel-button {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 40px;
-    height: 40px;
-    background: rgba(0, 0, 0, 0.3);
-    border: none;
-    border-radius: 4px;
-    color: white;
+  .work-card h3 {
     font-size: 20px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s;
-    z-index: 5;
+    line-height: 1.25;
+    margin: 0 0 12px;
+    color: #1A1C1E;
   }
 
-  .carousel-button:hover {
-    background: rgba(0, 0, 0, 0.5);
-  }
-
-  .carousel-button.prev {
-    left: 12px;
-  }
-
-  .carousel-button.next {
-    right: 12px;
-  }
-
-  @media (max-width: 768px) {
-    .carousel-button {
-      width: 36px;
-      height: 36px;
-      font-size: 18px;
-    }
-  }
-
-  .timeline-item.visible .timeline-content {
-    animation: fadeInUp 0.6s ease-out forwards;
-  }
-
-  .timeline-content h4 {
-    font-size: 18px;
-    margin: 0 0 12px 0;
-  }
-
-  .timeline-content p {
+  .work-card .work-outcome {
     font-size: 14px;
     color: #6B7280;
     line-height: 1.6;
-    margin-bottom: 16px;
+    margin: 0 0 20px;
+    flex-grow: 1;
   }
 
-  .timeline-year {
+  .work-stats {
+    list-style: none;
+    margin: 0 0 20px;
+    padding: 16px 0 0;
+    border-top: 1px solid #E1E4EA;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .work-stats strong {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 22px;
+    line-height: 1.1;
+    font-weight: 600;
+    color: #0F766E;
+  }
+
+  .work-stats span {
+    display: block;
     font-size: 12px;
-    color: #9CA3AF;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    color: #6B7280;
+    line-height: 1.4;
+    margin-top: 4px;
+  }
+
+  .work-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0F766E;
+  }
+
+  .work-link span[aria-hidden] {
+    display: inline-block;
+    transition: transform 0.2s;
+  }
+
+  .work-card:hover .work-link span[aria-hidden] {
+    transform: translateX(3px);
+  }
+
+  /* Writing section */
+  .writing-card {
+    background: #1A2333;
+    border-radius: 24px;
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .writing-card .section-eyebrow {
+    color: #2DD4BF;
     margin-bottom: 8px;
   }
 
-  /* Case studies - tabs and grid layout */
-  .cases-container {
-    padding: 20px 0;
-  }
-
-  .cases-tabs {
-    display: flex;
-    gap: 4px;
-    border-bottom: 1px solid #E1E4EA;
-    overflow-x: auto;
-    scrollbar-width: none;
-    margin-bottom: 16px;
-  }
-
-  .cases-tabs::-webkit-scrollbar {
-    display: none;
-  }
-
-  .cases-tab {
-    flex: 1 1 0;
-    min-width: max-content;
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    padding: 10px 14px;
-    background: none;
-    border: 0;
-    border-bottom: 3px solid transparent;
-    margin-bottom: -1px;
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 600;
-    font-size: 12px;
-    color: #6B7280;
-    cursor: pointer;
-    text-align: left;
-    transition: color 0.15s, border-color 0.15s, background 0.15s;
-  }
-
-  .cases-tab .num {
-    font-size: 12px;
-    color: #0F766E;
-    opacity: 0.8;
-  }
-
-  .cases-tab:hover {
-    color: #1A1C1E;
-    background: rgba(15, 118, 110, 0.05);
-  }
-
-  .cases-tab[aria-selected="true"] {
-    color: #1A1C1E;
-    border-bottom-color: #0F766E;
-  }
-
-  .cases-stage {
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: 24px;
-    padding-top: 12px;
-    align-items: start;
-  }
-
-  .cases-shot {
-    min-width: 0;
-  }
-
-  .cases-frame {
-    display: block;
-    position: relative;
-    aspect-ratio: 16 / 10;
-    width: 100%;
-    padding: 0;
-    background: transparent;
-    border: none;
-    overflow: hidden;
-    cursor: zoom-in;
-  }
-
-  .cases-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-  }
-
-  .cases-shotbar {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 12px;
-  }
-
-  .cases-thumbs {
-    display: flex;
-    gap: 8px;
-  }
-
-  .cases-thumb {
-    width: 64px;
-    height: 40px;
-    border-radius: 6px;
-    border: 2px solid #E1E4EA;
-    background: #F3F4F6;
-    padding: 0;
-    overflow: hidden;
-    cursor: pointer;
-    opacity: 0.7;
-    transition: all 0.2s;
-  }
-
-  .cases-thumb[aria-current="true"] {
-    border-color: #0F766E;
-    opacity: 1;
-  }
-
-  .cases-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .cases-caption {
-    flex: 1;
-    min-width: 0;
-    font-size: 13px;
-    color: #6B7280;
-  }
-
-  .cases-caption b {
-    color: #1A1C1E;
-    font-weight: 600;
-  }
-
-  .cases-arrows {
-    display: flex;
-    gap: 6px;
-  }
-
-  .cases-nav {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: 1px solid #E1E4EA;
-    background: #FAFBFC;
-    color: #1A1C1E;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-    font: inherit;
-    font-size: 16px;
-    line-height: 1;
-    transition: all 0.2s;
-  }
-
-  .cases-nav:hover {
-    border-color: #0F766E;
-    color: #0F766E;
-  }
-
-  .cases-info {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .cases-status {
-    align-self: flex-start;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #0F766E;
-    background: rgba(15, 118, 110, 0.1);
-    padding: 3px 10px;
-    border-radius: 999px;
-  }
-
-  .cases-info h2 {
-    font-size: 20px;
-    line-height: 1.15;
-    margin: 0;
-    font-weight: 600;
-  }
-
-  .cases-info p {
-    margin: 0;
-    max-width: 62ch;
-    color: #475569;
-    font-size: 14px;
-  }
-
-  .cases-stats {
-    border-top: 1px solid #E1E4EA;
-    padding-top: 14px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px 28px;
-  }
-
-  .cases-stat {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-    flex: 1 1 160px;
-  }
-
-  .cases-stat strong {
-    font-size: 24px;
-    line-height: 1;
-    font-weight: 700;
-    color: #0F766E;
-  }
-
-  .cases-stat span {
-    font-size: 12px;
-    font-weight: 500;
-    color: #6B7280;
-  }
-
-  .cases-lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    background: rgba(26, 28, 30, 0.88);
-    display: grid;
-    place-items: center;
-    padding: 20px;
-    cursor: zoom-out;
-  }
-
-  .cases-lightbox[hidden] {
-    display: none !important;
-  }
-
-  .cases-lightbox img {
-    max-width: min(96vw, 1600px);
-    max-height: 88vh;
-    border-radius: 10px;
-    display: block;
-  }
-
-  .cases-lightbox button {
-    position: absolute;
-    top: 20px;
-    right: 16px;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 0;
-    background: #fff;
-    color: #1A1C1E;
-    font-size: 18px;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .cases-lightbox button:hover {
-    opacity: 0.8;
-  }
-
-  @media (max-width: 820px) {
-    .cases-stage {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 20px;
-    }
-
-    .cases-tab {
-      padding: 10px 12px;
-    }
-
-    .cases-caption {
-      font-size: 12px;
-    }
-  }
-
-  /* Book promo section */
-  .book-section {
-    max-width: 1024px;
-    margin: 0 auto;
-    padding: 60px 28px;
-  }
-
-  .book-promo {
-    background: #1A2333;
-    border-radius: 24px;
-    padding: 48px;
-  }
-
-  .book-promo .section-eyebrow {
-    color: #2DD4BF;
-  }
-
-  .book-promo .section-eyebrow::before {
-    background: #2DD4BF;
-  }
-
-  .book-grid {
-    display: grid;
-    grid-template-columns: 1fr 0.6fr;
-    gap: 40px;
-    align-items: start;
-  }
-
-  .book-info h2 {
-    font-size: 32px;
-    line-height: 1.2;
-    margin-bottom: 16px;
+  .writing-card h2 {
     color: white;
+    font-size: 24px;
+    margin: 0 0 8px;
   }
 
-  .book-subtitle {
-    font-size: 18px;
-    color: #2DD4BF;
-    font-weight: 600;
-    margin: 0 0 12px;
-  }
-
-  .book-desc {
-    font-size: 16px;
-    color: rgba(255, 255, 255, 0.7);
-    line-height: 1.7;
-    margin-bottom: 24px;
-  }
-
-  .book-cta {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
+  .writing-card p {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 15px;
+    margin: 0 0 18px;
   }
 
   .btn-light {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 12px 22px;
+    padding: 10px 20px;
     border-radius: 999px;
     font-size: 14px;
     font-weight: 600;
@@ -1267,31 +792,15 @@
   }
 
   .book-cover {
-    width: 180px;
-    height: 270px;
-    justify-self: center;
+    width: 110px;
+    aspect-ratio: 2 / 3;
   }
 
   .book-cover img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 8px;
-    display: block;
-  }
-
-  .congregate-cover {
-    width: 100%;
-    height: auto;
-    max-width: 100%;
-    justify-self: center;
-  }
-
-  .congregate-cover img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    border-radius: 8px;
+    border-radius: 6px;
     display: block;
   }
 
@@ -1309,10 +818,16 @@
     padding: 18px;
   }
 
-  .philosophy-card h4 {
+  /* An odd last card spans the full row so the grid stays balanced */
+  .philosophy-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .philosophy-card h3 {
     color: #0F766E;
     margin-bottom: 8px;
     font-size: 15px;
+    line-height: 1.4;
   }
 
   .philosophy-card p {
@@ -1322,147 +837,93 @@
     margin: 0;
   }
 
-  /* Congregate Classroom section */
-  .congregate-section {
-    max-width: 1024px;
-    margin: 0 auto;
+  /* Footer (contact) */
+  .site-footer {
+    background: #f9fafb;
     padding: 60px 28px;
-  }
-
-  .congregate-grid {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 40px;
-    align-items: stretch;
-  }
-
-  .congregate-text h2 {
-    font-size: 32px;
-    line-height: 1.2;
-    margin-bottom: 16px;
-  }
-
-  .congregate-text p {
-    font-size: 16px;
-    color: #6B7280;
-    line-height: 1.7;
-    margin-bottom: 24px;
-  }
-
-  .congregate-cta {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-  }
-
-  .btn-outline {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 22px;
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 600;
-    border: 1px solid #E1E4EA;
-    color: #1A1C1E;
-    text-decoration: none;
-    background: transparent;
-  }
-
-  .btn-outline:hover {
-    border-color: #0F766E;
-  }
-
-  .congregate-image {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .congregate-image img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    border-radius: 8px;
-    display: block;
-  }
-
-  /* Footer */
-  footer {
-    background: #1A2333;
-    color: white;
-    padding: 60px 0 40px;
+    text-align: center;
     border-top: 1px solid #E1E4EA;
   }
 
-  .footer-grid {
-    max-width: 1024px;
-    margin: 0 auto;
-    padding: 0 28px;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 40px;
+  .site-footer h2 {
+    margin: 0 0 8px;
   }
 
-  .footer-brand {
-    color: white;
+  .site-footer p {
     font-size: 16px;
-    margin-bottom: 12px;
-    display: block;
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 600;
+    color: #6B7280;
+    margin: 0 0 24px;
   }
 
-  .footer-brand-desc {
-    font-size: 14px;
-    color: rgba(255, 255, 255, 0.6);
-    line-height: 1.6; /* v2 */
-    margin: 0;
+  .site-footer a {
+    color: #0F766E;
+    font-weight: 500;
   }
 
-  .footer-section h4 {
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: #2DD4BF;
-    margin-bottom: 20px;
-    font-weight: 600;
-  }
-
-  .footer-section ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+  .footer-links {
     display: flex;
-    flex-direction: column;
-    gap: 12px;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
   }
 
-  .footer-section a {
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 14px;
+  .footer-links .sep {
+    color: #9CA3AF;
   }
 
-  .footer-section a:hover {
-    color: rgba(255, 255, 255, 1);
+  /* Utilities */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 
-  .footer-bottom {
-    max-width: 1024px;
-    margin: 0 auto;
-    padding: 0 28px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    margin-top: 40px;
-    padding-top: 40px;
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -60px;
+    z-index: 100;
+    background: #0F766E;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 600;
   }
 
-  .footer-copyright {
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.5);
-    margin: 0;
+  .skip-link:focus {
+    top: 12px;
   }
 
+  [id] {
+    scroll-margin-top: 80px;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #0F766E;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-animate,
+    .stat-text {
+      opacity: 1 !important;
+      animation: none !important;
+    }
+  }
   /* Responsive */
+  @media (max-width: 900px) {
+    .work-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
   @media (max-width: 768px) {
     .hero .container {
       grid-template-columns: 1fr;
@@ -1473,7 +934,7 @@
     }
 
     .stats .container {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, 1fr);
     }
 
     .capabilities-grid {
@@ -1488,57 +949,7 @@
       grid-template-columns: 1fr;
     }
 
-    .work-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .book-grid {
-      grid-template-columns: 1fr;
-      text-align: center;
-    }
-
-    .book-info {
-      text-align: center;
-    }
-
-    .book-cta {
-      justify-content: center;
-    }
-
-    .book-promo .section-eyebrow {
-      justify-content: center;
-    }
-
-    .book-cover {
-      width: 220px;
-      height: 330px;
-      margin-top: 32px;
-    }
-
-    .congregate-cover {
-      margin-top: 32px;
-      max-width: 280px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .book-section {
-      padding: 60px 12px;
-    }
-
-    .book-promo {
-      padding: 40px 28px;
-    }
-
     .philosophy-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .congregate-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .footer-grid {
       grid-template-columns: 1fr;
     }
 
@@ -1567,10 +978,6 @@
       font-size: 14px;
     }
 
-    .hero {
-      padding: 60px 28px 40px;
-    }
-
     .hero-text h1 {
       font-size: 64px;
       margin-bottom: 16px;
@@ -1595,12 +1002,8 @@
       max-height: 300px;
     }
 
-    .stat-number {
-      font-size: 32px;
-    }
-
     section {
-      padding: 40px 28px;
+      padding: 40px 16px;
     }
 
     .about-grid {
@@ -1611,80 +1014,7 @@
       min-height: 200px;
     }
 
-    .book-grid {
-      gap: 20px;
-    }
-
-    .book-cover {
-      width: 120px;
-      height: 180px;
-    }
-
-    .congregate-grid {
-      gap: 20px;
-    }
-
-    .footer-grid {
-      gap: 24px;
-    }
-
     .stack-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .work-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .work-timeline::before {
-      left: 20px;
-    }
-
-    .timeline-item {
-      margin-bottom: 48px;
-    }
-
-    .timeline-dot {
-      left: 20px;
-      width: 40px;
-      height: 40px;
-      font-size: 12px;
-    }
-
-    .timeline-item {
-      grid-template-columns: 1fr;
-      gap: 0;
-    }
-
-    .timeline-content {
-      grid-column: 1 !important;
-      padding: 20px;
-    }
-
-    .timeline-dot {
-      grid-column: 1;
-      margin-left: 20px;
-      margin-top: 0;
-    }
-
-    .carousel-container {
-      grid-column: 1 !important;
-      margin-top: 20px;
-    }
-
-    .work-timeline::before {
-      display: none;
-    }
-
-    .timeline-item:nth-child(even) .timeline-content {
-      margin-left: 0 !important;
-    }
-
-    .capabilities-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .philosophy-grid {
       grid-template-columns: 1fr;
     }
 
@@ -1696,96 +1026,81 @@
       padding: 60px 16px 40px;
     }
 
-    .hero .container {
+    .stats .container {
       grid-template-columns: 1fr;
-    }
-
-    .book-section {
-      padding: 40px 16px;
-    }
-
-    .book-promo {
-      padding: 28px 20px;
-    }
-
-    .book-promo .section-eyebrow {
-      justify-content: center;
-    }
-
-    .book-section {
-      padding: 40px 12px;
-    }
-
-    .book-cover {
-      width: 140px;
-      height: 210px;
-      margin-top: 24px;
-    }
-
-    .congregate-cover {
-      margin-top: 24px;
-      max-width: 200px;
-    }
-
-    .book-grid {
-      gap: 16px;
-    }
-
-    .book-info h2 {
-      font-size: 24px;
-    }
-
-    .book-subtitle {
-      font-size: 14px;
-    }
-
-    .book-desc {
-      font-size: 14px;
-    }
-
-    .btn-light {
-      padding: 10px 20px;
-      font-size: 12px;
+      gap: 8px;
     }
 
     .stat {
-      padding: 20px 0;
+      padding: 12px 0;
     }
 
     .stat-number {
-      font-size: 28px;
+      font-size: 32px;
     }
 
     .stat-label {
       font-size: 12px;
+    }
+
+    .work-card {
+      padding: 22px;
+    }
+
+    .writing-card {
+      grid-template-columns: 80px 1fr;
+      gap: 18px;
+      padding: 22px;
+      align-items: start;
+    }
+
+    .book-cover {
+      width: 80px;
+    }
+
+    .writing-card h2 {
+      font-size: 20px;
+    }
+
+    .btn-light {
+      padding: 9px 16px;
+      font-size: 13px;
+    }
+
+    .site-footer {
+      padding: 48px 16px;
     }
   }
 </style>
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <header>
-  <nav>
-    <a href="#">NL</a>
-    <button class="menu-toggle" aria-label="Toggle menu">
+  <nav aria-label="Main">
+    <a href="#top" aria-label="Nathan Lee, back to top">NL</a>
+    <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
       <span></span>
       <span></span>
       <span></span>
     </button>
-    <div class="nav-menu">
+    <div class="nav-menu" id="nav-menu">
+      <a href="#work">Work</a>
       <a href="#capabilities">Capabilities</a>
       <a href="#stack">Stack</a>
       <a href="#about">About</a>
-      <a href="#work">Work</a>
+      <a href="#writing">Writing</a>
       <a href="#philosophy">Philosophy</a>
-      <a href="mailto:hello@nathanleeky.com">Contact</a>
+      <!-- TODO: Nate to choose hello@nathanleeky.com or NathanLeeKY@gmail.com. Using NathanLeeKY@gmail.com everywhere until then. -->
+      <a href="mailto:NathanLeeKY@gmail.com">Contact</a>
     </div>
   </nav>
 </header>
 
-<main>
+<main id="main">
   <!-- Hero Section -->
-  <div class="hero">
+  <div class="hero" id="top">
     <div class="container">
       <div class="hero-text">
         <p>ENTERPRISE STRATEGY AND TRANSFORMATION</p>
@@ -1807,23 +1122,66 @@
   </div>
 
   <!-- Stats Section -->
-  <section class="stats">
+  <section class="stats" aria-label="Highlights">
     <div class="container">
       <div class="stat">
+        <div class="stat-number">$732M</div>
+        <div class="stat-label">Closed revenue, Building Deeper Relationships program (2025)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">3,000+</div>
+        <div class="stat-label">Users on the territory platform I designed and built</div>
+      </div>
+      <div class="stat">
         <div class="stat-number">12,000</div>
-        <div class="stat-label">Relationships segmented and scored</div>
+        <div class="stat-label">Institutional relationships segmented and scored</div>
       </div>
       <div class="stat">
         <div class="stat-number">2,000+</div>
-        <div class="stat-label">Automated AI prep packages sent for internal strategic planning meetings</div>
-      </div>
-      <div class="stat">
-        <div class="stat-number">36%</div>
-        <div class="stat-label">Growth YoY in completed client planning engagements</div>
+        <div class="stat-label">AI meeting-prep packages delivered to bankers</div>
       </div>
     </div>
   </section>
 
+  <!-- Work Section -->
+  <section id="work">
+    <div class="container">
+      <div class="section-eyebrow">The Work</div>
+      <h2>Case studies</h2>
+      <div class="work-grid">
+        <article class="work-card">
+          <p class="work-eyebrow">U.S. Bank · Program Lead &amp; Product Owner</p>
+          <h3>Territory Management Platform</h3>
+          <p class="work-outcome">One governed system of record for who covers which clients, used by 3,000+ bankers.</p>
+          <ul class="work-stats">
+            <li><strong>3,000+</strong><span>users</span></li>
+            <li><strong>6 months</strong><span>to rollout</span></li>
+          </ul>
+          <a class="work-link" href="/work/territory-management/">Read the case study<span class="sr-only">: Territory Management Platform</span> <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="work-card">
+          <p class="work-eyebrow">U.S. Bank · Program Leader</p>
+          <h3>Building Deeper Relationships</h3>
+          <p class="work-outcome">Rebuilt a relationship-planning program that coordinates bankers and product partners across 3,300 relationships.</p>
+          <ul class="work-stats">
+            <li><strong>$732M</strong><span>closed revenue (2025)</span></li>
+            <li><strong>~9%</strong><span>YoY growth</span></li>
+          </ul>
+          <a class="work-link" href="/work/building-deeper-relationships/">Read the case study<span class="sr-only">: Building Deeper Relationships</span> <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="work-card">
+          <p class="work-eyebrow">Co-Founder · Launched Dec 2026</p>
+          <h3>CongregateClassroom</h3>
+          <p class="work-outcome">A digital Bible class platform that replaces printed workbooks with interactive lessons.</p>
+          <ul class="work-stats">
+            <li><strong>300</strong><span>students at launch</span></li>
+            <li><strong>80+</strong><span>digital workbooks</span></li>
+          </ul>
+          <a class="work-link" href="/work/congregate-classroom/">Read the case study<span class="sr-only">: CongregateClassroom</span> <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
   <!-- Capabilities Section -->
   <section id="capabilities">
     <div class="container">
@@ -1849,7 +1207,7 @@
             <svg width="15" height="15" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="#2DD4BF" stroke-width="1.5"></circle><circle cx="10" cy="10" r="5" fill="none" stroke="#2DD4BF" stroke-width="1.5"></circle><circle cx="10" cy="10" r="1.5" fill="#2DD4BF"></circle></svg>
           </div>
           <h3>Program &amp; Change Leadership</h3>
-          <p>I lead rollouts and redesigns, including Seismic for 500+ users, territory and coverage changes, and sales enablement.</p>
+          <p>I lead rollouts and redesigns, including an enterprise territory platform rollout to 3,000+ users, a Seismic rollout, territory and coverage changes, and sales enablement.</p>
         </div>
         <div class="capability-card">
           <div class="capability-card-icon">
@@ -1960,85 +1318,28 @@
           <img src="images/nathan-personal.jpg" alt="Nathan Lee with family">
         </div>
         <div class="about-text">
-          <p>I lead strategy and transformation work at U.S. Bank. I created the strategy, program and tool behind a territory management platform with 500+ users. I took over the BDR program (Building Deeper Relationships) in 2023 and rebuilt it, and I set up the competitive intelligence function. I have 10+ years in commercial banking, sales strategy and revenue operations.</p>
+          <p>I lead strategy and transformation work at U.S. Bank. I designed and built a territory platform used by 3,000+ bankers across corporate, commercial, business, and small business banking. I took over the BDR program (Building Deeper Relationships) in 2023 and rebuilt it, and I set up the competitive intelligence function. I have 10+ years in commercial banking, sales strategy and revenue operations.</p>
           <p>I teach finance and entrepreneurship at Western Kentucky University. I have been an adjunct there since 2016 and have mentored 100+ students on financial and strategic presentations.</p>
-          <p>I'm a husband and father, and my faith shapes how I lead. Outside work you'll find me in local coffee shops, dominating on the pickleball court, or working through Brandon Sanderson's thousand-page novels.</p>
+          <p>I'm a husband and father, and my faith shapes how I lead. I also co-founded <a href="/work/congregate-classroom/">CongregateClassroom</a>, a digital platform for Bible classes. Outside work you'll find me in local coffee shops, dominating on the pickleball court, or working through Brandon Sanderson's thousand-page novels.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Congregate Classroom Section -->
-  <div class="book-section">
-    <div class="book-promo">
-      <div class="section-eyebrow light">Side Projects</div>
-      <div class="book-grid">
-        <div class="book-info">
-          <h2>Turning physical workbooks into interactive digital study.</h2>
-          <p class="book-desc">Congregate Classroom is a mobile-first platform I built that replaces disposable church workbooks and PDFs with interactive digital lessons, featuring QR-code access for visitors, live questions, and a permanent class archive.</p>
-          <div class="book-cta">
-            <a href="https://www.congregateclassroom.com" target="_blank" class="btn-light">Visit Congregate Classroom</a>
-          </div>
-        </div>
-        <div class="congregate-cover">
-          <img src="images/congregate-classroom-app.png" alt="Congregate Classroom lesson view on tablet and phone">
-        </div>
+  <!-- Writing Section -->
+  <section id="writing">
+    <div class="writing-card">
+      <div class="book-cover">
+        <img src="images/drawing-out-cover.jpg" alt="Cover of the book Drawing Out">
       </div>
-    </div>
-  </div>
-
-  <!-- Work Section -->
-  <section id="work">
-    <div class="container">
-      <div class="section-eyebrow">The Deliverables</div>
-      <h2>Case studies in enterprise strategy</h2>
-
-      <!-- New redesigned layout -->
-      <div class="cases-container">
-        <div class="cases-tabs" role="tablist" aria-label="Case studies" id="cases-tabs"></div>
-
-        <div class="cases-stage">
-          <div class="cases-shot">
-            <button class="cases-frame" id="cases-frame" aria-label="Enlarge image"></button>
-            <div class="cases-shotbar">
-              <div class="cases-thumbs" id="cases-thumbs"></div>
-              <div class="cases-caption" id="cases-caption" aria-live="polite"></div>
-              <div class="cases-arrows">
-                <button class="cases-nav" id="cases-prev" aria-label="Previous image">←</button>
-                <button class="cases-nav" id="cases-next" aria-label="Next image">→</button>
-              </div>
-            </div>
-          </div>
-          <div class="cases-info" id="cases-info"></div>
-        </div>
+      <div>
+        <div class="section-eyebrow">Writing</div>
+        <h2>Drawing Out</h2>
+        <p>Co-authored book on Moses and Old Testament law</p>
+        <a href="https://www.amazon.com/dp/194142225X" target="_blank" rel="noopener" class="btn-light">Get it on Amazon<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
-
-      <div class="cases-lightbox" id="cases-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged image">
-        <img id="cases-lbimg" alt="">
-        <button id="cases-lbclose" aria-label="Close">&times;</button>
-      </div>
-
     </div>
   </section>
-
-  <!-- Book Promo Section -->
-  <div class="book-section">
-    <div class="book-promo">
-      <div class="book-grid">
-        <div class="book-info">
-          <h2>Drawing Out</h2>
-          <p class="book-subtitle">Moses &amp; Old Testament Law</p>
-          <p class="book-desc">A book I co-authored on the life of Moses and the Old Testament Law, designed to give readers the background, context, and importance of the milestone events and narratives surrounding Israel's exodus and covenant.</p>
-          <div class="book-cta">
-            <a href="https://www.amazon.com/dp/194142225X" target="_blank" class="btn-light">Get it on Amazon</a>
-          </div>
-        </div>
-        <div class="book-cover">
-          <img src="images/drawing-out-cover.jpg" alt="Drawing Out book cover">
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- Philosophy Section -->
   <section id="philosophy">
@@ -2047,40 +1348,42 @@
       <h2>How I approach the work</h2>
       <div class="philosophy-grid">
         <div class="philosophy-card">
-          <h4>Name the owner first</h4>
+          <h3>Name the owner first</h3>
           <p>When nobody owns a client or a decision, nothing moves. I start by deciding who owns what.</p>
         </div>
         <div class="philosophy-card">
-          <h4>A plan needs a routine</h4>
+          <h3>A plan needs a routine</h3>
           <p>A strategy with no owner, no approval path and no regular check-in is just a slide deck.</p>
         </div>
         <div class="philosophy-card">
-          <h4>Make the right thing the easy thing</h4>
+          <h3>Make the right thing the easy thing</h3>
           <p>A tool works when the behavior you want is also the simplest one.</p>
         </div>
         <div class="philosophy-card">
-          <h4>People use what they trust</h4>
+          <h3>People use what they trust</h3>
           <p>I build with the people who will use it. That is how a tool gets adopted.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact" style="background: #f9fafb; padding: 60px 28px;">
-    <div class="container" style="text-align: center;">
-      <h2 style="margin-bottom: 8px;">Nathan Lee</h2>
-      <p style="font-size: 16px; color: #6B7280; margin-bottom: 24px;">Nashville Area · (270) 681-8182 · <a href="mailto:NathanLeeKY@gmail.com" style="color: #0F766E; text-decoration: none;">NathanLeeKY@gmail.com</a></p>
-      <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-        <a href="https://www.linkedin.com/in/nathanleeky" target="_blank" style="color: #0F766E; text-decoration: none; font-weight: 500;">LinkedIn</a>
-        <span style="color: #D1D5DB;">·</span>
-        <a href="#" style="color: #0F766E; text-decoration: none; font-weight: 500;">Download Resume</a>
+        <div class="philosophy-card">
+          <h3>AI multiplies leadership. It doesn't replace it.</h3>
+          <p>AI let me build in months what would have taken a team most of a year. The hard parts were still alignment, data quality, and governance.</p>
+        </div>
       </div>
     </div>
   </section>
 
 </main>
 
+<!-- Footer / Contact -->
+<footer class="site-footer" id="contact">
+  <h2>Nathan Lee</h2>
+  <!-- TODO: Nate to choose hello@nathanleeky.com or NathanLeeKY@gmail.com. Using NathanLeeKY@gmail.com everywhere until then. -->
+  <p>Nashville Area · (270) 681-8182 · <a href="mailto:NathanLeeKY@gmail.com">NathanLeeKY@gmail.com</a></p>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/nathanleeky" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+    <span class="sep" aria-hidden="true">·</span>
+    <a href="/assets/Nathan-Lee-Resume.pdf" target="_blank" rel="noopener" download>Download Resume<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+  </div>
+</footer>
 <script>
   // Smooth scroll with custom easing
   function smoothScroll(target, duration = 1500) {
@@ -2088,7 +1391,7 @@
     const targetElement = document.querySelector(target);
     if (!targetElement) return;
 
-    const targetTop = targetElement.offsetTop - 80;
+    const targetTop = target === '#top' ? 0 : targetElement.offsetTop - 80;
     const distance = targetTop - startTop;
     let start = null;
 
@@ -2115,7 +1418,13 @@
     link.addEventListener('click', (e) => {
       e.preventDefault();
       const target = link.getAttribute('href');
-      smoothScroll(target);
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const el = document.querySelector(target);
+        if (el) el.scrollIntoView();
+      } else {
+        smoothScroll(target);
+      }
+      history.replaceState(null, '', target);
     });
   });
 
@@ -2143,8 +1452,8 @@
     });
   }, observerOptions);
 
-  // Observe capability cards, tool cards, philosophy cards, timeline items, and stats
-  document.querySelectorAll('.capability-card, .tool-card, .philosophy-card, .timeline-item, .stat, .hero-image, .hero-text, .congregate-cover, .book-cover').forEach(el => {
+  // Observe cards, stats, and hero for scroll animations
+  document.querySelectorAll('.work-card, .capability-card, .tool-card, .philosophy-card, .stat, .hero-image, .hero-text, .book-cover').forEach(el => {
     el.classList.add('scroll-animate');
     observer.observe(el);
   });
@@ -2159,192 +1468,29 @@
   const menuToggle = document.querySelector('.menu-toggle');
   const navMenu = document.querySelector('.nav-menu');
 
+  function setMenu(open) {
+    menuToggle.classList.toggle('active', open);
+    navMenu.classList.toggle('active', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+  }
+
   menuToggle.addEventListener('click', () => {
-    menuToggle.classList.toggle('active');
-    navMenu.classList.toggle('active');
+    setMenu(!navMenu.classList.contains('active'));
   });
 
   // Close menu when a link is clicked
   navMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      menuToggle.classList.remove('active');
-      navMenu.classList.remove('active');
-    });
+    link.addEventListener('click', () => setMenu(false));
   });
 
-  // Close menu when clicking outside
+  // Close menu when clicking outside or pressing Escape
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('nav')) {
-      menuToggle.classList.remove('active');
-      navMenu.classList.remove('active');
-    }
+    if (!e.target.closest('nav')) setMenu(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setMenu(false);
   });
 
-  // Case studies redesign - data and functions
-  const CASES_DATA = [
-    {
-      num: '01',
-      year: 'Ongoing',
-      title: 'Territory Management',
-      summary: 'Coverage lived in spreadsheets, decks and people\'s heads, and each business line did it differently. I created the strategy, the program and the tool: a governed system of record for client ownership, territory assignments and coverage accountability. Coverage models are built by geography, industry and relationship manager, and reporting shows coverage gaps and ownership conflicts. Built with Power Apps, SharePoint and Power Automate.',
-      resultHighlight: '500+',
-      resultText: 'users on one governed record of who covers which client',
-      images: [
-        { src: 'territory-graphic-1.png', alt: 'Territory editor interface' },
-        { src: 'territory-graphic-2.png', alt: 'Transformation comparison' },
-        { src: 'territory-graphic-5.png', alt: 'Manager interface' }
-      ]
-    },
-    {
-      num: '02',
-      year: 'Ongoing',
-      title: 'Competitor Insights',
-      summary: 'I lead a quarterly competitor analysis program that synthesizes earnings reports, financial performance data, market signals and strategic moves from competitor banks into clear executive narratives. The insights focus on implications, risks and options rather than raw data, helping leaders prioritize responses, refine positioning and align on capital allocation.',
-      resultHighlight: 'Quarterly',
-      resultText: 'executive-level deck delivered to the CEO and Board',
-      images: [
-        { src: 'competitor-graphic-1.png', alt: 'Quarterly executive deck' },
-        { src: 'competitor-graphic-2.png', alt: 'Competitive analysis framework' }
-      ]
-    },
-    {
-      num: '03',
-      year: '2024–Ongoing',
-      title: 'Operating Model',
-      summary: 'Engaged to create a RACI, I expanded the scope into an operating model assessment spanning client coverage, service responsibilities, and decision rights. The review aligned front, middle, and back office roles, clarified ownership and handoffs, and supported go-to-market design work for the BDO strategy and corporate trust teams.',
-      resultHighlight: 'Front to back',
-      resultText: 'operating model with ownership, handoffs, and decision rights across front, middle, and back office',
-      images: [
-        { src: 'opmodel-graphic-1.png', alt: 'Operating model with roles & responsibilities' },
-        { src: 'opmodel-graphic-2.png', alt: 'Transformation and clarification' }
-      ]
-    },
-    {
-      num: '04',
-      year: '2023–2026',
-      title: 'BDR Program',
-      summary: 'The program had gone stale. Bankers treated it like a checklist, and getting materials ready for product partner strategy sessions took too much time. I took it over in 2023 and rebuilt it. It now covers about 3,300 selected relationships.',
-      stats: [
-        { highlight: '+13%', text: 'relationship review coverage, 2024 to 2025' },
-        { highlight: '+36%', text: 'completed planning engagements, 2024 to 2025' }
-      ],
-      images: [
-        { src: 'bdr-graphic-1.png', alt: 'BDR program tools and workflow' },
-        { src: 'bdr-graphic-2.png', alt: 'Program transformation and improvements' },
-        { src: 'bdr-graphic-3.png', alt: 'AI-generated prep packages for strategy sessions' }
-      ]
-    },
-    {
-      num: '05',
-      year: '2025',
-      title: 'Prospecting',
-      summary: 'I was the strategy lead for a prospecting program spanning 100 bankers. We found product-only clients of the bank, used AI to spot cross-sell opportunities, and built a framework for using warm introductions to sell.',
-      resultHighlight: '100 bankers',
-      resultText: 'new revenue in 2025 from clients new to institutional banking',
-      images: [
-        { src: 'prospecting-graphic-1.png', alt: 'Program transformation and results' },
-        { src: 'prospecting-graphic-2.png', alt: 'Leader dashboard for tracking opportunities' },
-        { src: 'prospecting-graphic-3.png', alt: 'Warm introduction framework and process' }
-      ]
-    }
-  ];
-
-  let currentCaseIdx = 0;
-  let currentImageIdx = 0;
-
-  function renderCaseTabs() {
-    const tabsEl = document.getElementById('cases-tabs');
-    tabsEl.innerHTML = CASES_DATA.map((c, i) => `
-      <button class="cases-tab ${i === 0 ? '' : ''}" role="tab" aria-selected="${i === 0}" data-index="${i}" onclick="switchCase(${i})">
-        <span class="num">${c.num}</span>
-        <span>${c.title}</span>
-      </button>
-    `).join('');
-  }
-
-  function renderCaseContent() {
-    const caseData = CASES_DATA[currentCaseIdx];
-    const img = caseData.images[currentImageIdx];
-
-    const frameEl = document.getElementById('cases-frame');
-    frameEl.innerHTML = `<img src="images/${img.src}" alt="${img.alt}" loading="lazy">`;
-    frameEl.onclick = () => openLightbox(`images/${img.src}`);
-
-    const thumbsEl = document.getElementById('cases-thumbs');
-    thumbsEl.innerHTML = caseData.images.map((img, i) => `
-      <button class="cases-thumb ${i === currentImageIdx ? 'active' : ''}" aria-current="${i === currentImageIdx}" onclick="switchImage(${i})" title="${img.alt}">
-        <img src="images/${img.src}" alt="${img.alt}" loading="lazy">
-      </button>
-    `).join('');
-
-    const captionEl = document.getElementById('cases-caption');
-    captionEl.innerHTML = `<b>${img.alt}</b> ${currentImageIdx + 1} / ${caseData.images.length}`;
-
-    document.getElementById('cases-prev').onclick = () => switchImage(currentImageIdx - 1 < 0 ? caseData.images.length - 1 : currentImageIdx - 1);
-    document.getElementById('cases-next').onclick = () => switchImage((currentImageIdx + 1) % caseData.images.length);
-
-    const infoEl = document.getElementById('cases-info');
-    let statsHTML = '';
-
-    if (caseData.stats) {
-      statsHTML = `<div class="cases-stats">
-        ${caseData.stats.map(stat => `
-          <div class="cases-stat">
-            <strong>${stat.highlight}</strong>
-            <span>${stat.text}</span>
-          </div>
-        `).join('')}
-      </div>`;
-    } else if (caseData.resultHighlight) {
-      statsHTML = `<div class="cases-stats">
-        <div class="cases-stat">
-          <strong>${caseData.resultHighlight}</strong>
-          <span>${caseData.resultText}</span>
-        </div>
-      </div>`;
-    }
-
-    infoEl.innerHTML = `
-      <p class="cases-status">${caseData.year}</p>
-      <h2>${caseData.title}</h2>
-      <p>${caseData.summary}</p>
-      ${statsHTML}
-    `;
-
-    document.querySelectorAll('.cases-tab').forEach((btn, i) => {
-      btn.setAttribute('aria-selected', i === currentCaseIdx);
-    });
-  }
-
-  function switchCase(idx) {
-    currentCaseIdx = idx;
-    currentImageIdx = 0;
-    renderCaseContent();
-  }
-
-  function switchImage(idx) {
-    currentImageIdx = idx;
-    renderCaseContent();
-  }
-
-  function openLightbox(src) {
-    const lb = document.getElementById('cases-lightbox');
-    document.getElementById('cases-lbimg').src = src;
-    lb.hidden = false;
-  }
-
-  function closeLightbox() {
-    document.getElementById('cases-lightbox').hidden = true;
-  }
-
-  document.getElementById('cases-lbclose').onclick = closeLightbox;
-  document.getElementById('cases-lightbox').onclick = (e) => {
-    if (e.target.id === 'cases-lightbox') closeLightbox();
-  };
-
-  // Initialize
-  renderCaseTabs();
-  renderCaseContent();
 </script>
 
 </body>
