@@ -456,39 +456,44 @@ nav a:last-child {
 
 .media-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr;
   gap: 16px;
-  margin-bottom: 24px;
+  margin-top: 16px;
 }
 
 .media-slot {
   margin: 0;
 }
 
-.media-placeholder {
-  aspect-ratio: 16 / 10;
-  border: 2px dashed #CBD5E1;
+.media-slot a {
+  display: block;
+  background: white;
+  border: 1px solid #E1E4EA;
   border-radius: 10px;
-  background: #F1F5F9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
   padding: 12px;
-  font-size: 13px;
-  color: #475569;
+  cursor: zoom-in;
+}
+
+.media-slot a:hover {
+  opacity: 1;
+  border-color: #0F766E;
 }
 
 .media-slot img {
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 10px;
-  border: 1px solid #E1E4EA;
+}
+
+.media-lead img {
+  max-width: 1000px;
+  margin: 0 auto;
 }
 
 .video-slot {
   aspect-ratio: 16 / 9;
+  background: #1A2333;
+  border-radius: 10px;
 }
 
 .video-slot iframe,
@@ -661,10 +666,6 @@ nav a:last-child {
   }
 
   .cs-hero h1 { font-size: 34px; }
-}
-
-@media (max-width: 600px) {
-  .media-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 480px) {
