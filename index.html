@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://nathanleeky.com/images/nathan-professional.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
   html {
@@ -21,16 +21,16 @@
   }
   body {
     margin: 0;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: #FAFBFC;
-    color: #1A1C1E;
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #F7F5F0;
+    color: #1B1A17;
     font-size: 16px;
     line-height: 1.6;
     overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5 {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Newsreader', Georgia, serif;
     margin: 0;
   }
 
@@ -39,64 +39,16 @@
   h3 { font-size: 28px; font-weight: 600; line-height: 1.2; }
   h4 { font-size: 18px; font-weight: 600; }
 
-  a { color: #0F766E; text-decoration: none; transition: opacity 0.2s; }
+  a { color: #1B1A17; text-decoration: none; transition: opacity 0.2s; }
   a:hover { opacity: 0.8; }
-
-  /* Scroll animations */
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .scroll-animate {
-    opacity: 0;
-  }
-
-  .scroll-animate.visible {
-    animation: fadeInUp 0.6s ease-out forwards;
-  }
-
-  .stat-text {
-    opacity: 0;
-  }
-
-  .stat-text.visible {
-    animation: fadeInUp 0.6s ease-out forwards;
-  }
-
-  .work-card {
-    opacity: 0;
-  }
-
-  .work-card.visible {
-    animation: fadeInUp 0.6s ease-out forwards;
-  }
-
-  .hero-image,
-  .hero-text,
-  .book-cover {
-    opacity: 0;
-  }
-
-  .hero-image.visible,
-  .hero-text.visible,
-  .book-cover.visible {
-    animation: fadeInUp 0.6s ease-out forwards;
-  }
 
   /* Header */
   header {
     position: sticky;
     top: 0;
-    background: rgba(250, 251, 252, 0.9);
+    background: rgba(247, 245, 240, 0.92);
     backdrop-filter: blur(8px);
-    border-bottom: 1px solid #E1E4EA;
+    border-bottom: 1px solid #E4DFD4;
     z-index: 10;
   }
 
@@ -111,10 +63,10 @@
   }
 
   nav > a {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Newsreader', Georgia, serif;
     font-size: 16px;
     font-weight: 600;
-    color: #475569;
+    color: #45413A;
   }
 
   nav > div {
@@ -127,16 +79,16 @@
   }
 
   nav a {
-    color: #6B7280;
+    color: #5B574F;
     transition: color 0.2s;
   }
 
   nav a:hover {
-    color: #0F766E;
+    color: #1B1A17;
   }
 
   nav a:last-child {
-    background: #0F766E;
+    background: #1B1A17;
     color: white;
     font-weight: 600;
     padding: 8px 16px;
@@ -161,7 +113,7 @@
   .menu-toggle span {
     width: 24px;
     height: 2px;
-    background: #1A1C1E;
+    background: #1B1A17;
     transition: all 0.3s ease;
     display: block;
     transform-origin: center;
@@ -195,9 +147,9 @@
       top: 100%;
       left: 0;
       right: 0;
-      background: rgba(250, 251, 252, 0.95);
+      background: rgba(247, 245, 240, 0.97);
       backdrop-filter: blur(8px);
-      border-bottom: 1px solid #E1E4EA;
+      border-bottom: 1px solid #E4DFD4;
       padding: 16px 28px;
       gap: 16px;
       animation: slideDown 0.3s ease;
@@ -209,7 +161,7 @@
 
     .nav-menu a {
       padding: 12px 0;
-      border-bottom: 1px solid #F0F0F0;
+      border-bottom: 1px solid #EBE7E0;
     }
 
     .nav-menu a:last-child {
@@ -264,17 +216,17 @@
     font-size: 12px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: #0F766E;
+    color: #1B1A17;
     margin: 0 0 24px;
     font-weight: 700;
   }
 
   .hero-text h1 {
-    font-size: 108px;
-    font-weight: 800;
-    line-height: 0.92;
-    letter-spacing: -0.04em;
-    color: #0F172A;
+    font-size: 96px;
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: #1B1A17;
     margin: 0 0 24px;
   }
 
@@ -284,20 +236,20 @@
     font-weight: 600;
     line-height: 1.25;
     letter-spacing: -0.01em;
-    color: #334155;
+    color: #1B1A17;
     margin: 0 0 24px;
   }
 
   .hero-text > p:nth-of-type(2) {
     font-size: 18px;
-    color: #6B7280;
+    color: #5B574F;
     line-height: 1.7;
     margin-bottom: 32px;
   }
 
   .hero-description {
     font-size: 16px;
-    color: #475569;
+    color: #45413A;
     line-height: 1.7;
     margin-bottom: 32px;
     max-width: 600px;
@@ -321,8 +273,8 @@
   }
 
   .btn-primary {
-    background: #0F766E;
-    border: 2px solid #0F766E;
+    background: #1B1A17;
+    border: 2px solid #1B1A17;
     color: white;
   }
 
@@ -331,13 +283,13 @@
   }
 
   .btn-secondary {
-    border: 2px solid #E1E4EA;
-    color: #1A1C1E;
+    border: 2px solid #E4DFD4;
+    color: #1B1A17;
     background: transparent;
   }
 
   .btn-secondary:hover {
-    border-color: #0F766E;
+    border-color: #1B1A17;
   }
 
   .hero-image {
@@ -351,13 +303,13 @@
     height: 100%;
     object-fit: cover;
     border-radius: 16px;
-    border: 4px solid #2DD4BF;
+    border: 4px solid #1B1A17;
     display: block;
   }
 
   /* Stats section */
   .stats {
-    background: #1A2333;
+    background: #1B1A17;
     color: white;
     padding: 60px 28px;
     position: relative;
@@ -386,10 +338,10 @@
   }
 
   .stat-number {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Newsreader', Georgia, serif;
     font-size: 48px;
     font-weight: 600;
-    color: #2DD4BF;
+    color: #1B1A17;
     margin-bottom: 4px;
   }
 
@@ -411,42 +363,13 @@
     padding: 60px 28px;
   }
 
-  .section-eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: #0F766E;
-    font-weight: 600;
-    margin: 0 0 16px;
-  }
-
-  .section-eyebrow::before {
-    content: '';
-    width: 24px;
-    height: 2px;
-    background: #0F766E;
-    display: none;
-    flex-shrink: 0;
-  }
-
-  .section-eyebrow.light::before {
-    background: #2DD4BF;
-  }
-
-  .section-eyebrow.light {
-    color: #2DD4BF;
-  }
-
   section h2 {
     margin-bottom: 16px;
   }
 
   section > .container > p:nth-of-type(2) {
     font-size: 16px;
-    color: #6B7280;
+    color: #5B574F;
     margin-bottom: 32px;
   }
 
@@ -459,36 +382,20 @@
 
   .capability-card {
     background: white;
-    border: 1px solid #E1E4EA;
+    border: 1px solid #E4DFD4;
     border-radius: 10px;
     padding: 20px;
   }
 
-  .capability-card-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    background: #1A2333;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 14px;
-  }
-
-  .capability-card-icon svg {
-    width: 15px;
-    height: 15px;
-  }
-
   .capability-card h3 {
     margin-bottom: 8px;
-    color: #1A1C1E;
+    color: #1B1A17;
     font-size: 15px;
     font-weight: 600;
   }
 
   .capability-card p {
-    color: #6B7280;
+    color: #5B574F;
     font-size: 13px;
     line-height: 1.6; /* v2 */
     margin: 0;
@@ -503,7 +410,7 @@
 
   .tool-card {
     background: white;
-    border: 1px solid #E1E4EA;
+    border: 1px solid #E4DFD4;
     border-radius: 8px;
     padding: 20px;
     display: flex;
@@ -522,51 +429,10 @@
     flex: 1;
   }
 
-  .tool-logo {
-    width: 44px;
-    height: 44px;
-    border-radius: 8px;
-    background: #E1E4EA;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #9CA3AF;
-    font-size: 11px;
-    font-weight: 500;
-    text-align: center;
-    padding: 4px;
-  }
-
-  .tool-logo-img {
-    width: 44px;
-    height: 44px;
-    border-radius: 8px;
-    flex-shrink: 0;
-    object-fit: contain;
-    padding: 4px;
-    display: block;
-  }
-
-  /* Make Salesforce, Power Automate, and Seismic logos larger */
-  .tool-card:nth-child(1) .tool-logo-img,
-  .tool-card:nth-child(4) .tool-logo-img,
-  .tool-card:nth-child(7) .tool-logo-img {
-    width: 56px;
-    height: 56px;
-  }
-
   .tool-name {
     font-size: 14px;
     font-weight: 600;
-    color: #1A1C1E;
-    margin: 0;
-    line-height: 1.3;
-  }
-
-  .tool-desc {
-    font-size: 12px;
-    color: #6B7280;
+    color: #1B1A17;
     margin: 0;
     line-height: 1.3;
   }
@@ -584,7 +450,7 @@
     aspect-ratio: 3 / 4;
     object-fit: cover;
     border-radius: 16px;
-    border: 4px solid #E1E4EA;
+    border: 4px solid #E4DFD4;
     display: block;
   }
 
@@ -596,7 +462,7 @@
 
   .about-text p {
     font-size: 14px;
-    color: #6B7280;
+    color: #5B574F;
     line-height: 1.8;
     margin-bottom: 24px;
   }
@@ -607,7 +473,7 @@
   }
 
   .quote-block {
-    color: #6B7280;
+    color: #5B574F;
     font-style: normal;
     font-size: 14px;
     padding: 0;
@@ -621,7 +487,7 @@
   /* Work section: case study cards */
   .work-intro {
     font-size: 16px;
-    color: #6B7280;
+    color: #5B574F;
     margin: 0 0 32px;
     max-width: 640px;
   }
@@ -634,7 +500,7 @@
 
   .work-card {
     background: white;
-    border: 1px solid #E1E4EA;
+    border: 1px solid #E4DFD4;
     border-radius: 8px;
     padding: 28px;
     display: flex;
@@ -643,13 +509,13 @@
   }
 
   .work-card:hover {
-    border-color: #0F766E;
-    box-shadow: 0 6px 20px rgba(26, 35, 51, 0.08);
+    border-color: #1B1A17;
+    box-shadow: 0 6px 20px rgba(27, 26, 23, 0.06);
   }
 
   .work-eyebrow {
     font-size: 12px;
-    color: #0F766E;
+    color: #1B1A17;
     text-transform: uppercase;
     letter-spacing: 1px;
     font-weight: 600;
@@ -660,12 +526,12 @@
     font-size: 20px;
     line-height: 1.25;
     margin: 0 0 12px;
-    color: #1A1C1E;
+    color: #1B1A17;
   }
 
   .work-card .work-outcome {
     font-size: 14px;
-    color: #6B7280;
+    color: #5B574F;
     line-height: 1.6;
     margin: 0 0 20px;
     flex-grow: 1;
@@ -675,7 +541,7 @@
     list-style: none;
     margin: 0 0 20px;
     padding: 16px 0 0;
-    border-top: 1px solid #E1E4EA;
+    border-top: 1px solid #E4DFD4;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
@@ -683,17 +549,17 @@
 
   .work-stats strong {
     display: block;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Newsreader', Georgia, serif;
     font-size: 22px;
     line-height: 1.1;
     font-weight: 600;
-    color: #0F766E;
+    color: #1B1A17;
   }
 
   .work-stats span {
     display: block;
     font-size: 12px;
-    color: #6B7280;
+    color: #5B574F;
     line-height: 1.4;
     margin-top: 4px;
   }
@@ -701,7 +567,7 @@
   .work-link {
     font-size: 14px;
     font-weight: 600;
-    color: #0F766E;
+    color: #1B1A17;
   }
 
   .work-link span[aria-hidden] {
@@ -721,17 +587,9 @@
   }
 
   .book-promo {
-    background: #1A2333;
+    background: #1B1A17;
     border-radius: 24px;
     padding: 48px;
-  }
-
-  .book-promo .section-eyebrow {
-    color: #2DD4BF;
-  }
-
-  .book-promo .section-eyebrow::before {
-    background: #2DD4BF;
   }
 
   .book-grid {
@@ -750,7 +608,7 @@
 
   .book-subtitle {
     font-size: 18px;
-    color: #2DD4BF;
+    color: #1B1A17;
     font-weight: 600;
     margin: 0 0 12px;
   }
@@ -776,8 +634,8 @@
     border-radius: 999px;
     font-size: 14px;
     font-weight: 600;
-    background: #2DD4BF;
-    color: #1A2333;
+    background: #1B1A17;
+    color: #1B1A17;
     text-decoration: none;
   }
 
@@ -808,7 +666,7 @@
 
   .philosophy-card {
     background: white;
-    border: 1px solid #E1E4EA;
+    border: 1px solid #E4DFD4;
     border-radius: 8px;
     padding: 18px;
   }
@@ -819,14 +677,14 @@
   }
 
   .philosophy-card h3 {
-    color: #0F766E;
+    color: #1B1A17;
     margin-bottom: 8px;
     font-size: 15px;
     line-height: 1.4;
   }
 
   .philosophy-card p {
-    color: #6B7280;
+    color: #5B574F;
     line-height: 1.6; /* v2 */
     font-size: 13px;
     margin: 0;
@@ -834,10 +692,10 @@
 
   /* Footer (contact) */
   .site-footer {
-    background: #f9fafb;
+    background: #EFEBE3;
     padding: 60px 28px;
     text-align: center;
-    border-top: 1px solid #E1E4EA;
+    border-top: 1px solid #E4DFD4;
   }
 
   .site-footer h2 {
@@ -846,12 +704,12 @@
 
   .site-footer p {
     font-size: 16px;
-    color: #6B7280;
+    color: #5B574F;
     margin: 0 0 24px;
   }
 
   .site-footer a {
-    color: #0F766E;
+    color: #1B1A17;
     font-weight: 500;
   }
 
@@ -863,7 +721,7 @@
   }
 
   .footer-links .sep {
-    color: #9CA3AF;
+    color: #8A8478;
   }
 
   /* Utilities */
@@ -884,7 +742,7 @@
     left: 16px;
     top: -60px;
     z-index: 100;
-    background: #0F766E;
+    background: #1B1A17;
     color: white;
     padding: 8px 14px;
     border-radius: 6px;
@@ -901,17 +759,10 @@
 
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid #0F766E;
-    outline-offset: 3px;
+    outline: 2px solid #1B1A17;
+    outline-offset: 2px;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .scroll-animate,
-    .stat-text {
-      opacity: 1 !important;
-      animation: none !important;
-    }
-  }
   /* Responsive */
   @media (max-width: 900px) {
     .work-grid {
@@ -1108,6 +959,62 @@
       padding: 48px 16px;
     }
   }
+
+  /* ---- Design pass: fonts and color ---- */
+  body { font-family: 'IBM Plex Sans', -apple-system, sans-serif; background: #F7F5F0; color: #1B1A17; }
+  h1, h2, h3, h4, h5 { font-family: 'Newsreader', Georgia, serif; letter-spacing: -0.01em; }
+  h1 { font-weight: 500; font-size: 96px; line-height: 0.95; letter-spacing: -0.02em; color: #1B1A17; }
+  h2 { font-weight: 400; color: #1B1A17; }
+  h3 { font-weight: 500; color: #1B1A17; }
+  .hero-text > h2 { font-size: 30px; font-weight: 400; color: #1B1A17; }
+  .hero-text > p:first-child { font-size: 15px; letter-spacing: 0; text-transform: none; color: #5B574F; }
+
+  /* Photos: no colored borders */
+  .hero-image img, .about-photo img { border: 0; border-radius: 4px; }
+
+  /* Buttons and nav contact: ink instead of teal */
+  .btn { border-radius: 6px; }
+  .btn-primary { background: #1B1A17; border-color: #1B1A17; color: #F7F5F0; }
+  .btn-secondary { background: transparent; border-color: #1B1A17; color: #1B1A17; }
+  .btn-light { background: #1B1A17; border-color: #1B1A17; color: #F7F5F0; }
+  .nav-menu a[href^="mailto"] { background: #1B1A17; color: #F7F5F0; border-radius: 6px; }
+
+  /* Stats: light row with rules instead of the dark band */
+  .stats { background: transparent; color: #1B1A17; border-top: 1px solid #D9D3C5; border-bottom: 1px solid #D9D3C5; }
+  .stats .stat-number { font-family: 'Newsreader', Georgia, serif; font-weight: 400; color: #1B1A17; }
+  .stats .stat-label { color: #5B574F; text-transform: none; letter-spacing: 0; }
+
+  /* Case studies: stacked rows with video */
+  .work-grid { grid-template-columns: 1fr; gap: 48px; }
+  .work-card { display: grid; grid-template-columns: 1.55fr 1fr; padding: 0; background: #FFFFFF; border: 1px solid #E4DFD4; border-radius: 6px; overflow: hidden; box-shadow: none; }
+  .work-card .work-video { grid-row: 1 / span 6; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #EBE7E0; }
+  .work-card > *:not(.work-video) { margin-left: 28px; margin-right: 28px; }
+  .work-card > .work-eyebrow { margin-top: 28px; text-transform: none; letter-spacing: 0; color: #5B574F; }
+  .work-card > .work-link { margin-bottom: 28px; color: #1B1A17; }
+  .work-stats strong { font-family: 'Newsreader', Georgia, serif; font-weight: 400; color: #1B1A17; }
+  @media (max-width: 760px) {
+    .work-card { grid-template-columns: 1fr; }
+    .work-card .work-video { grid-row: auto; height: auto; }
+    .work-card > *:not(.work-video) { margin-left: 20px; margin-right: 20px; }
+  }
+
+  /* Capabilities and principles: rules instead of boxed cards */
+  .capability-card, .philosophy-card { background: transparent; border: 0; border-top: 1px solid #D9D3C5; border-radius: 0; padding: 18px 0 0; }
+  .capability-card h3, .philosophy-card h3 { color: #1B1A17; }
+
+  /* Stack: one line of tool names */
+  .stack-grid { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+  .tool-card { background: none; border: 0; height: auto; padding: 0; }
+  .tool-name { font-size: 17px; }
+
+  /* Book block: warm neutral instead of navy */
+  .book-promo { background: #EBE7E0; color: #1B1A17; border-radius: 6px; }
+  .book-promo h2, .book-promo p, .book-desc { color: #1B1A17; }
+  .book-subtitle { color: #5B574F; }
+
+  /* Footer links */
+  .site-footer a { color: #1B1A17; }
+
 </style>
 </head>
 <body>
@@ -1139,7 +1046,7 @@
   <div class="hero" id="top">
     <div class="container">
       <div class="hero-text">
-        <p>REVENUE OPERATIONS &amp; GO-TO-MARKET STRATEGY</p>
+        <p>Revenue operations and go-to-market strategy</p>
         <h1>Nathan<br>Lee</h1>
         <h2>I turn messy processes into operating models and tools people actually use.</h2>
         <p class="hero-description">At U.S. Bank, that's meant a coverage platform 3,000+ bankers use and a planning program covering $732M in closed revenue.</p>
@@ -1166,7 +1073,7 @@
         <div class="stat-label">Bankers on the coverage platform I built</div>
       </div>
       <div class="stat">
-        <div class="stat-number">~$1M</div>
+        <div class="stat-number">~$1.2M</div>
         <div class="stat-label">Outside build cost avoided</div>
       </div>
       <div class="stat">
@@ -1179,11 +1086,11 @@
   <!-- Work Section -->
   <section id="work">
     <div class="container">
-      <div class="section-eyebrow">The Work</div>
       <h2>Case studies</h2>
       <div class="work-grid">
         <article class="work-card">
-          <p class="work-eyebrow">U.S. Bank · Program Lead &amp; Product Owner</p>
+          <video class="work-video" src="images/video/territory-loop.mp4" poster="images/video/territory-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Territory platform illustration with sample data: a banker's coverage is edited to add a region, saved as a draft, then approved"></video>
+          <p class="work-eyebrow">U.S. Bank · Program Lead &amp; Product Owner · Illustration with sample data</p>
           <h3>Territory Management Platform</h3>
           <p class="work-outcome">One system for who covers which clients. Used by 3,000+ bankers.</p>
           <ul class="work-stats">
@@ -1193,7 +1100,8 @@
           <a class="work-link" href="/work/territory-management/">Read the case study<span class="sr-only">: Territory Management Platform</span> <span aria-hidden="true">→</span></a>
         </article>
         <article class="work-card">
-          <p class="work-eyebrow">U.S. Bank · Program Leader</p>
+          <video class="work-video" src="images/video/bdr-loop.mp4" poster="images/video/bdr-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Relationship program illustration with sample data: a rushed checklist before, results after, then the prep package, account plan and single client view"></video>
+          <p class="work-eyebrow">U.S. Bank · Program Leader · Illustration with sample data</p>
           <h3>Building Deeper Relationships</h3>
           <p class="work-outcome">Rebuilt the bank's relationship-planning program. Bankers and product partners now plan together across 3,300 relationships.</p>
           <ul class="work-stats">
@@ -1203,6 +1111,7 @@
           <a class="work-link" href="/work/building-deeper-relationships/">Read the case study<span class="sr-only">: Building Deeper Relationships</span> <span aria-hidden="true">→</span></a>
         </article>
         <article class="work-card">
+          <video class="work-video" src="images/video/cc-loop.mp4" poster="images/video/cc-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="CongregateClassroom: a student scans the class QR code, joins the lesson, and sends the teacher a live question"></video>
           <p class="work-eyebrow">Side project · Launched Dec 2026</p>
           <h3>CongregateClassroom</h3>
           <p class="work-outcome">Bible class, off paper. Interactive lessons instead of printed workbooks.</p>
@@ -1218,34 +1127,21 @@
   <!-- Capabilities Section -->
   <section id="capabilities">
     <div class="container">
-      <div class="section-eyebrow">Capabilities</div>
       <h2>What I do</h2>
       <div class="capabilities-grid">
         <div class="capability-card">
-          <div class="capability-card-icon">
-            <svg width="15" height="15" viewBox="0 0 20 20"><rect x="1" y="11" width="4" height="8" fill="#2DD4BF"></rect><rect x="8" y="6" width="4" height="13" fill="#2DD4BF"></rect><rect x="15" y="1" width="4" height="18" fill="#2DD4BF"></rect></svg>
-          </div>
           <h3>Strategy &amp; Operating Models</h3>
           <p>I figure out who owns what. How big clients get covered, how accounts get scored and tiered, how decisions get approved.</p>
         </div>
         <div class="capability-card">
-          <div class="capability-card-icon">
-            <svg width="15" height="15" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#2DD4BF" stroke-width="2"></circle><circle cx="10" cy="10" r="3" fill="#2DD4BF"></circle></svg>
-          </div>
           <h3>Systems &amp; AI</h3>
           <p>I build the CRM setups, dashboards and AI prep tools bankers use every day.</p>
         </div>
         <div class="capability-card">
-          <div class="capability-card-icon">
-            <svg width="15" height="15" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="#2DD4BF" stroke-width="1.5"></circle><circle cx="10" cy="10" r="5" fill="none" stroke="#2DD4BF" stroke-width="1.5"></circle><circle cx="10" cy="10" r="1.5" fill="#2DD4BF"></circle></svg>
-          </div>
           <h3>Rollouts &amp; Change</h3>
           <p>I lead rollouts people actually adopt. Territory platform, Seismic, coverage redesigns, sales enablement.</p>
         </div>
         <div class="capability-card">
-          <div class="capability-card-icon">
-            <svg width="15" height="15" viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="2" fill="none" stroke="#2DD4BF" stroke-width="1.5"></rect><line x1="10" y1="2" x2="10" y2="18" stroke="#2DD4BF" stroke-width="1.5"></line></svg>
-          </div>
           <h3>Teaching</h3>
           <p>I teach finance and entrepreneurship at Western Kentucky University.</p>
         </div>
@@ -1256,56 +1152,41 @@
   <!-- Stack Section -->
   <section id="stack">
     <div class="container">
-      <div class="section-eyebrow">The Stack</div>
-      <h2>Tools I work in.</h2>
+      <h2>Tools I work in</h2>
       <div class="stack-grid">
         <div class="tool-card">
-          <img src="images/salesforce.png" alt="Salesforce" class="tool-logo-img">
           <div>
             <div class="tool-name">Salesforce</div>
-            <div class="tool-desc">Certified Administrator</div>
           </div>
         </div>
         <div class="tool-card">
-          <img src="images/power-bi.png" alt="Power BI" class="tool-logo-img">
           <div>
             <div class="tool-name">Power BI</div>
-            <div class="tool-desc">Reporting &amp; dashboards</div>
           </div>
         </div>
         <div class="tool-card">
-          <img src="images/power-apps.png" alt="Power Apps" class="tool-logo-img">
           <div>
             <div class="tool-name">Power Apps</div>
-            <div class="tool-desc">Low-code apps</div>
           </div>
         </div>
         <div class="tool-card">
-          <img src="images/power-automate.png" alt="Power Automate" class="tool-logo-img">
           <div>
             <div class="tool-name">Power Automate</div>
-            <div class="tool-desc">Workflow automation</div>
           </div>
         </div>
         <div class="tool-card">
-          <img src="images/copilot-studio.png" alt="Copilot Studio" class="tool-logo-img">
           <div>
             <div class="tool-name">Copilot Studio</div>
-            <div class="tool-desc">AI automation</div>
           </div>
         </div>
         <div class="tool-card">
-          <img src="images/sharepoint.png" alt="SharePoint" class="tool-logo-img">
           <div>
             <div class="tool-name">SharePoint</div>
-            <div class="tool-desc">Content management</div>
           </div>
         </div>
         <div class="tool-card">
-          <img src="images/seismic.png" alt="Seismic" class="tool-logo-img">
           <div>
             <div class="tool-name">Seismic</div>
-            <div class="tool-desc">Sales enablement</div>
           </div>
         </div>
       </div>
@@ -1315,7 +1196,6 @@
   <!-- About Section -->
   <section id="about">
     <div class="container">
-      <div class="section-eyebrow">The Person</div>
       <h2>Work. Teaching. Family.</h2>
       <div class="about-grid">
         <div class="about-photo">
@@ -1353,7 +1233,6 @@
   <!-- Philosophy Section -->
   <section id="philosophy">
     <div class="container">
-      <div class="section-eyebrow">The Thinking</div>
       <h2>How I work</h2>
       <div class="philosophy-grid">
         <div class="philosophy-card">
@@ -1436,42 +1315,6 @@
     });
   });
 
-  // Intersection Observer for scroll animations
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        // Add staggered animation delay for cards
-        if (entry.target.classList.contains('capability-card') ||
-            entry.target.classList.contains('tool-card') ||
-            entry.target.classList.contains('philosophy-card') ||
-            entry.target.classList.contains('work-card')) {
-          const parent = entry.target.parentElement;
-          const index = Array.from(parent.children).indexOf(entry.target);
-          entry.target.style.animationDelay = (index * 0.1) + 's';
-        }
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, observerOptions);
-
-  // Observe cards, stats, and hero for scroll animations
-  document.querySelectorAll('.work-card, .capability-card, .tool-card, .philosophy-card, .stat, .hero-image, .hero-text, .book-cover').forEach(el => {
-    el.classList.add('scroll-animate');
-    observer.observe(el);
-  });
-
-  // Observe stat text separately for staggered animation
-  document.querySelectorAll('.stat-number, .stat-label').forEach(el => {
-    el.classList.add('stat-text');
-    observer.observe(el);
-  });
-
   // Hamburger menu toggle
   const menuToggle = document.querySelector('.menu-toggle');
   const navMenu = document.querySelector('.nav-menu');
@@ -1501,5 +1344,17 @@
 
 </script>
 
+<script>
+  (function () {
+    var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function apply() {
+      document.querySelectorAll('video[autoplay]').forEach(function (v) {
+        if (mq.matches) { v.pause(); } else { v.play().catch(function () {}); }
+      });
+    }
+    apply();
+    if (mq.addEventListener) mq.addEventListener('change', apply);
+  })();
+</script>
 </body>
 </html>
