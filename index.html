@@ -907,6 +907,8 @@ h1, h2 { font-family: var(--font-heading); font-weight: 600; font-optical-sizing
 h1 { font-size: clamp(38px, 6vw, 60px); line-height: 1.08; letter-spacing: -0.02em; }
 h2 { font-size: clamp(29px, 4vw, 38px); line-height: 1.15; letter-spacing: -0.01em; }
 h3 { font: 600 21px/1.3 var(--font-body); letter-spacing: 0; }
+/* Hero name: larger than other h1s so it holds its own next to the NL */
+.hero-text h1 { font-size: clamp(38px, 6.4vw, 76px); }
 /* Hero tagline: still an h2, sized as a subhead so the name leads */
 .hero-text > h2 { font-size: 26px; line-height: 1.3; letter-spacing: -0.005em; }
 nav a, .nav-menu a, .hero-text p:first-child, .hero-text > p:first-child, .work-eyebrow { font: 500 15px/1.4 var(--font-body); letter-spacing: 0; text-transform: none; }
@@ -975,8 +977,8 @@ nav a, .nav-menu a, .hero-text p:first-child, .hero-text > p:first-child, .work-
     <a href="#about"><h3>Teaching</h3><p>Finance and entrepreneurship at WKU since 2016, with 100+ students mentored.</p><div class="band-art" data-scene="teaching"></div></a>
   </section>
 
-  <script src="/assets/js/nl-layers.js?v=20261224f"></script>
-  <script src="/assets/js/nl-scenes.js?v=20261224f"></script>
+  <script src="/assets/js/nl-layers.js?v=20261224g"></script>
+  <script src="/assets/js/nl-scenes.js?v=20261224g"></script>
   <script>
     (function () {
       var hero = document.getElementById('top'), hdr = document.querySelector('header'), mark = document.getElementById('nl-mark');

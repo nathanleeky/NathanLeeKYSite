@@ -707,6 +707,10 @@ h1, h2 { font-family: var(--font-heading); font-weight: 600; font-optical-sizing
 h1 { font-size: clamp(38px, 6vw, 60px); line-height: 1.08; letter-spacing: -0.02em; }
 h2 { font-size: clamp(29px, 4vw, 38px); line-height: 1.15; letter-spacing: -0.01em; }
 h3 { font: 600 21px/1.3 var(--font-body); letter-spacing: 0; }
+/* Case titles are long sentences, so they run smaller than the spec h1 */
+.cs-hero h1 { font-size: clamp(38px, 4.4vw, 48px); max-width: 26ch; }
+/* Step panel headings lead a large panel, so they get more size */
+.sp-step h3 { font-size: 26px; line-height: 1.25; }
 nav a, .nav-menu a, .cs-kicker { font: 500 15px/1.4 var(--font-body); letter-spacing: 0; text-transform: none; }
 .kpi strong { font: 600 52px/1 var(--font-metric); letter-spacing: 0; }
 .cs-section > p, .sp-step > div > p, .cs-list li { font-size: 18px; line-height: 1.6; }
@@ -715,6 +719,7 @@ nav a, .nav-menu a, .cs-kicker { font: 500 15px/1.4 var(--font-body); letter-spa
 @media (max-width: 640px) {
   body { font-size: 17px; }
   h3 { font-size: 19px; }
+  .sp-step h3 { font-size: 22px; }
   .kpi strong { font-size: 40px; }
   .cs-section > p, .sp-step > div > p, .cs-list li { font-size: 17px; }
 }
