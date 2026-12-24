@@ -721,3 +721,8 @@ h3 { font-weight: 500; color: #1B1A17; }
 .cs-section h2 { font-size: 28px; font-weight: 400; }
 .step h3, .cs-next-title, .flow strong { font-weight: 500; }
 .site-footer h2 { font-weight: 400; }
+
+/* Header photo in place of the NL monogram */
+nav > a.nav-photo { display: flex; align-items: center; line-height: 0; }
+.nav-photo img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 0 0 1px #E4DFD4; }
+.nav-photo:focus-visible img { outline: 2px solid #1B1A17; outline-offset: 3px; }

@@ -1017,9 +1017,11 @@
 
 
 
-  .hero-text .hero-kicker { display: flex; align-items: center; gap: 18px; }
-  .hero-avatar { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 1px #E4DFD4; }
-  @media (max-width: 768px) { .hero-avatar { width: 64px; height: 64px; } .hero-text .hero-kicker { gap: 14px; } }
+
+  /* Header photo in place of the NL monogram */
+  nav > a.nav-photo { display: flex; align-items: center; line-height: 0; }
+  .nav-photo img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 0 0 1px #E4DFD4; }
+  .nav-photo:focus-visible img { outline: 2px solid #1B1A17; outline-offset: 3px; }
   /* Hero: operating model, exploded view */
   .ops { container-type: inline-size; width: 100%; margin: 0; }
   .ops-stage { --u: calc(100cqw / 460); position: relative; height: calc(var(--u) * 510); }
@@ -1066,7 +1068,7 @@
 
 <header>
   <nav aria-label="Main">
-    <a href="#top" aria-label="Nathan Lee, back to top">NL</a>
+    <a href="#top" class="nav-photo" aria-label="Nathan Lee, back to top"><img src="images/nathan-avatar.jpg" width="40" height="40" alt=""></a>
     <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
       <span></span>
       <span></span>
@@ -1089,7 +1091,7 @@
   <div class="hero" id="top">
     <div class="container">
       <div class="hero-text">
-        <p class="hero-kicker"><img class="hero-avatar" src="images/nathan-avatar.jpg" width="80" height="80" alt="Photo of Nathan Lee">Revenue operations and go&#8209;to&#8209;market strategy</p>
+        <p>Revenue operations and go&#8209;to&#8209;market strategy</p>
         <h1>Nathan<br>Lee</h1>
         <h2>I turn messy processes into operating models and tools people actually use.</h2>
         <p class="hero-description">At U.S. Bank, that's meant a coverage platform 3,000+ bankers use and a planning program covering $500M+ in revenue from high-value clients.</p>
