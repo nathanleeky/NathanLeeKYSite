@@ -3,7 +3,7 @@
    nlLayers(host, { layers, track })  scroll-driven; track is the tall wrapper around the sticky hero
    nlLayers(host, { only: 0..3 })     one open layer on its own (0 = bottom, 3 = top)            */
 function nlLayers(host, opts) {
-  const { layers = [], track = null, only = null, progress = null, shape = 'nl' } = opts;
+  const { layers = [], track = null, only = null, progress = null, shape = 'nl', hold = 0 } = opts;
   const NS = 'http://www.w3.org/2000/svg', KX = .84, KY = .485, OX = 76, OY = 295, H = 13, PITCH = 82;
   const uid = 'nl' + Math.random().toString(36).slice(2, 7);
   const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
@@ -118,8 +118,11 @@ function nlLayers(host, opts) {
     tags.forEach(({ a, k }) => { const v = cl((p - .5 - k * .06) / .12); a.setAttribute('opacity', v); a.style.visibility = v ? 'visible' : 'hidden'; });
   }
   if ((!track && !progress) || matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(1); return; }
-  let queued = false;
-  const read = () => { queued = false; if (progress) { draw(cl(progress())); return; } const r = track.getBoundingClientRect(), d = r.height - innerHeight; draw(d > 0 ? cl(-r.top / d * 1.12) : 1); };
+  /* hold: the first part of the scroll keeps the NL closed. The drawing eases toward the scroll position so it moves smoothly. */
+  let queued = false, cur = 0, goal = 0, raf = 0;
+  const shown = x => cl((x - hold) / (1 - hold));
+  const glide = () => { cur += (goal - cur) * 0.14; if (Math.abs(goal - cur) < 0.0015) cur = goal; draw(shown(cur)); raf = cur === goal ? 0 : requestAnimationFrame(glide); };
+  const read = () => { queued = false; if (progress) { goal = cl(progress()); if (!raf) raf = requestAnimationFrame(glide); return; } const r = track.getBoundingClientRect(), d = r.height - innerHeight; draw(d > 0 ? cl(-r.top / d * 1.12) : 1); };
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(read); } };
-  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); read();
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); if (progress) { cur = goal = cl(progress()); draw(shown(cur)); } read();
 }

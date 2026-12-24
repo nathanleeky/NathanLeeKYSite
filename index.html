@@ -1030,7 +1030,7 @@
   @media (max-width: 768px) { .nl-mark { justify-self: center; max-width: 380px; } }
   /* While the box opens, the hero holds still on larger screens */
   @media (min-width: 769px) and (min-height: 640px) {
-    .hero.opens { height: calc(100vh - var(--hh, 61px) + min(640px, 75vh)); padding: 0 48px; }
+    .hero.opens { height: calc(100vh - var(--hh, 61px) + min(760px, 85vh)); padding: 0 48px; }
     .hero.opens > .container { position: sticky; top: var(--hh, 61px); min-height: calc(100vh - var(--hh, 61px)); padding-top: 40px; padding-bottom: 40px; }
   }
 
@@ -1128,8 +1128,8 @@
     <a href="#about"><h3>Teaching</h3><p>Finance and entrepreneurship at WKU since 2016, with 100+ students mentored.</p><div class="band-art" data-scene="teaching"></div></a>
   </section>
 
-  <script src="/assets/js/nl-layers.js?v=20261224c"></script>
-  <script src="/assets/js/nl-scenes.js?v=20261224c"></script>
+  <script src="/assets/js/nl-layers.js?v=20261224d"></script>
+  <script src="/assets/js/nl-scenes.js?v=20261224d"></script>
   <script>
     (function () {
       var hero = document.getElementById('top'), hdr = document.querySelector('header'), mark = document.getElementById('nl-mark');
@@ -1138,12 +1138,12 @@
       if (!calm) hero.classList.add('opens');
       function progress() {
         hero.style.setProperty('--hh', hdr.offsetHeight + 'px');
-        if (pinned.matches) return (scrollY - 10) / Math.min(640, innerHeight * 0.75);
-        // Phones: open as the picture rises through the screen
+        if (pinned.matches) return scrollY / Math.min(760, innerHeight * 0.85);
+        // Phones: wait until the whole box is on screen, then open as it rises
         var r = mark.getBoundingClientRect(), vh = innerHeight;
-        return (vh * 0.8 - r.top) / (vh * 0.55);
+        return (vh * 0.45 - r.top) / (vh * 0.5);
       }
-      nlLayers(mark, { progress: progress, layers: [
+      nlLayers(mark, { progress: progress, hold: 0.14, layers: [
         { name: 'Strategy', href: '#what-i-do' }, { name: 'Systems and AI', href: '#what-i-do' },
         { name: 'Adoption', href: '#what-i-do' }, { name: 'Teaching', href: '#what-i-do' } ] });
       document.querySelectorAll('.band-art').forEach(function (e) { nlScene(e, e.dataset.scene); });
