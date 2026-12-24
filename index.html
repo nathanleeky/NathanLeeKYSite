@@ -1023,15 +1023,34 @@
   .nav-photo img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 0 0 1px #E4DFD4; }
   .nav-photo:focus-visible img { outline: 2px solid #1B1A17; outline-offset: 3px; }
   /* Hero: NL box that opens into the layers of an operating model */
-  .nl-box { display: block; width: 100%; max-width: 500px; height: auto; overflow: visible; justify-self: end; margin: 0; }
-  .nl-box .ln { font: 500 21px 'Newsreader', Georgia, serif; fill: #1B1A17; }
-  .nl-box .ld { font: 400 14px 'IBM Plex Sans', sans-serif; fill: #5B574F; }
-  .nl-box .closed { opacity: 0; }
-  @media (max-width: 768px) { .nl-box { justify-self: center; max-width: 400px; } }
+  .nl-mark { width: 100%; max-width: 540px; aspect-ratio: 360 / 420; justify-self: end; margin: 0; }
+  .nl-mark .nl-name { font: 500 23px 'Newsreader', Georgia, serif; fill: #1B1A17; }
+  .nl-mark a:hover .nl-name { text-decoration: underline; }
+  .nl-mark a:focus-visible { outline: 3px solid #1F7A4D; outline-offset: 2px; }
+  @media (max-width: 768px) { .nl-mark { justify-self: center; max-width: 380px; } }
   /* While the box opens, the hero holds still on larger screens */
   @media (min-width: 769px) and (min-height: 640px) {
-    .hero.opens { height: calc(100vh - var(--hh, 61px) + min(420px, 45vh)); padding: 0 48px; }
+    .hero.opens { height: calc(100vh - var(--hh, 61px) + min(640px, 75vh)); padding: 0 48px; }
     .hero.opens > .container { position: sticky; top: var(--hh, 61px); min-height: calc(100vh - var(--hh, 61px)); padding-top: 40px; padding-bottom: 40px; }
+  }
+
+  /* Full-width band: the four layers, one fact each */
+  section.layers-band { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; width: 100%; margin: 0; padding: 0; }
+  .layers-band a { display: flex; flex-direction: column; overflow: hidden; padding: 36px 0 0; color: #1B1A17; text-decoration: none; }
+  .layers-band h3, .layers-band p { padding: 0 clamp(16px, 2.4vw, 36px); }
+  .layers-band h3 { color: inherit; margin: 0 0 10px; font: 500 clamp(24px, 2.3vw, 31px)/1.1 'Newsreader', Georgia, serif; letter-spacing: -0.01em; }
+  .layers-band p { margin: 0 0 8px; font-size: 16px; line-height: 1.5; max-width: 38ch; }
+  .layers-band .band-art { margin-top: auto; width: 100%; }
+  .layers-band a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  .layers-band a:focus-visible { outline: 3px solid #1F7A4D; outline-offset: -3px; }
+  .layers-band a:nth-child(2) { background: #DFEBE2; }
+  .layers-band a:nth-child(3) { background: #1B1A17; color: #F7F5F0; }
+  .layers-band a:nth-child(4) { background: #F6E7BE; }
+  .layers-band a:nth-child(5) { background: #E7E1D6; }
+  @media (max-width: 860px) {
+    section.layers-band { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
+    .layers-band a { padding: 24px 0 0; }
+    .layers-band p { font-size: 15px; }
   }
 </style>
 </head>
@@ -1073,58 +1092,40 @@
           <a href="#philosophy" class="btn btn-secondary">How I work</a>
         </div>
       </div>
-      <svg id="nl-box" class="nl-box" viewBox="12 0 380 440" role="img" aria-labelledby="nl-box-t"><title id="nl-box-t">A box marked NL that opens into four layers. From the bottom up: ownership, who covers which client; rules, every change gets approved; tools, the coverage app and AI prep packages; adoption, 3,000+ bankers use it.</title><g id="nl-box-g">
-<g class="layer" transform="translate(0 302)"><path d="M20 48v20l95 48v-20z" fill="#D9D2C6"/><path d="M210 48v20l-95 48v-20z" fill="#E7E1D6"/><g class="closed"><path d="M20 48v20l95 48v-20z" fill="#134D31"/><path d="M210 48v20l-95 48v-20z" fill="#186640"/></g><path d="M115 0l95 48-95 48-95-48z" fill="#FBFAF7" stroke="#E4DFD4" stroke-width="1"/>
-<g transform="matrix(.95 .48 -.95 .48 115 0)"><g fill="#5B6FD6"><circle cx="16" cy="16" r="4.5"/><circle cx="29" cy="16" r="4.5"/><circle cx="42" cy="16" r="4.5"/><circle cx="16" cy="29" r="4.5"/><circle cx="29" cy="29" r="4.5"/><circle cx="42" cy="29" r="4.5"/><circle cx="16" cy="42" r="4.5"/><circle cx="29" cy="42" r="4.5"/><circle cx="42" cy="42" r="4.5"/></g><g fill="#E0A21B"><circle cx="58" cy="16" r="4.5"/><circle cx="71" cy="16" r="4.5"/><circle cx="84" cy="16" r="4.5"/><circle cx="58" cy="29" r="4.5"/><circle cx="71" cy="29" r="4.5"/><circle cx="84" cy="29" r="4.5"/><circle cx="58" cy="42" r="4.5"/><circle cx="71" cy="42" r="4.5"/><circle cx="84" cy="42" r="4.5"/></g><g fill="#E0644A"><circle cx="16" cy="58" r="4.5"/><circle cx="29" cy="58" r="4.5"/><circle cx="42" cy="58" r="4.5"/><circle cx="16" cy="71" r="4.5"/><circle cx="29" cy="71" r="4.5"/><circle cx="42" cy="71" r="4.5"/><circle cx="16" cy="84" r="4.5"/><circle cx="29" cy="84" r="4.5"/><circle cx="42" cy="84" r="4.5"/></g><g fill="#8A6FD1"><circle cx="58" cy="58" r="4.5"/><circle cx="71" cy="58" r="4.5"/><circle cx="84" cy="58" r="4.5"/><circle cx="58" cy="71" r="4.5"/><circle cx="71" cy="71" r="4.5"/><circle cx="84" cy="71" r="4.5"/><circle cx="58" cy="84" r="4.5"/><circle cx="71" cy="84" r="4.5"/><circle cx="84" cy="84" r="4.5"/></g></g>
-<g class="label"><text x="232" y="44" class="ln">Ownership</text><text x="232" y="65" class="ld">Who covers</text><text x="232" y="83" class="ld">which client</text></g></g>
-<g class="layer" transform="translate(0 206)"><path d="M20 48v20l95 48v-20z" fill="#D9D2C6"/><path d="M210 48v20l-95 48v-20z" fill="#E7E1D6"/><g class="closed"><path d="M20 48v20l95 48v-20z" fill="#134D31"/><path d="M210 48v20l-95 48v-20z" fill="#186640"/></g><path d="M115 0l95 48-95 48-95-48z" fill="#FBFAF7" stroke="#E4DFD4" stroke-width="1"/>
-<g transform="matrix(.95 .48 -.95 .48 115 0)"><path d="M18 74H50V28H78" fill="none" stroke="#8A8478" stroke-width="4"/><rect x="10" y="64" width="20" height="20" rx="3" fill="#fff" stroke="#8A8478" stroke-width="3"/><rect x="40" y="41" width="20" height="20" rx="3" fill="#fff" stroke="#8A8478" stroke-width="3"/><circle cx="80" cy="28" r="14" fill="#1F7A4D"/><path d="M73 28l5 6 9-11" fill="none" stroke="#fff" stroke-width="4"/></g>
-<g class="label"><text x="232" y="44" class="ln">Rules</text><text x="232" y="65" class="ld">Every change</text><text x="232" y="83" class="ld">gets approved</text></g></g>
-<g class="layer" transform="translate(0 110)"><path d="M20 48v20l95 48v-20z" fill="#D9D2C6"/><path d="M210 48v20l-95 48v-20z" fill="#E7E1D6"/><g class="closed"><path d="M20 48v20l95 48v-20z" fill="#134D31"/><path d="M210 48v20l-95 48v-20z" fill="#186640"/></g><path d="M115 0l95 48-95 48-95-48z" fill="#FBFAF7" stroke="#E4DFD4" stroke-width="1"/>
-<g transform="matrix(.95 .48 -.95 .48 115 0)"><rect x="12" y="12" width="76" height="76" rx="4" fill="#fff" stroke="#C9C1B3" stroke-width="2"/><rect x="12" y="12" width="76" height="14" fill="#1B1A17"/><rect x="18" y="33" width="20" height="48" fill="#E4DFD4"/><rect x="45" y="33" width="37" height="22" fill="#BFE0CC"/><rect x="45" y="62" width="37" height="5" fill="#D9D2C6"/><rect x="45" y="73" width="26" height="5" fill="#D9D2C6"/></g>
-<g class="label"><text x="232" y="44" class="ln">Tools</text><text x="232" y="65" class="ld">Coverage app and</text><text x="232" y="83" class="ld">AI prep packages</text></g></g>
-<g class="layer" transform="translate(0 14)"><path d="M20 48v20l95 48v-20z" fill="#134D31"/><path d="M210 48v20l-95 48v-20z" fill="#186640"/><g class="closed"><path d="M20 48v20l95 48v-20z" fill="#134D31"/><path d="M210 48v20l-95 48v-20z" fill="#186640"/></g><path d="M115 0l95 48-95 48-95-48z" fill="#1F7A4D" stroke="#E4DFD4" stroke-width="1"/>
-<g transform="matrix(.95 .48 -.95 .48 115 0)"><path d="M12 78V22h13l17 31V22h12v56H41L24 47v31zM62 22h13v44h16v12H62z" fill="#F7F5F0"/></g>
-<g class="label"><text x="232" y="44" class="ln">Adoption</text><text x="232" y="65" class="ld">3,000+ bankers use it</text></g></g>
-</g></svg>
-      <script>
-        // The box starts closed and opens with the scroll. Without this script, or with reduced motion on, it shows open.
-        (function () {
-          var svg = document.getElementById('nl-box'), box = document.getElementById('nl-box-g'), hero = document.getElementById('top');
-          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-          var layers = [].slice.call(svg.querySelectorAll('.layer')), OPEN = [302, 206, 110, 14], THICK = 20;
-          var clamp = function (x) { return Math.max(0, Math.min(1, x)); }, ease = function (x) { return x * x * (3 - 2 * x); }, mix = function (a, b, p) { return a + (b - a) * p; };
-          var pinned = window.matchMedia('(min-width: 769px) and (min-height: 640px)');
-          var hdr = document.querySelector('header');
-          hero.classList.add('opens');
-          var queued = false;
-          function draw() {
-            queued = false;
-            hero.style.setProperty('--hh', hdr.offsetHeight + 'px');
-            var p;
-            if (pinned.matches) {
-              p = clamp((window.scrollY - 20) / Math.min(420, window.innerHeight * 0.45));
-            } else {
-              var r = svg.getBoundingClientRect(), vh = window.innerHeight;
-              p = clamp((vh * 0.75 - r.top) / (vh * 0.35));
-            }
-            var e = ease(p);
-            box.setAttribute('transform', 'translate(' + mix(54, 0, e) + ' ' + mix(100, 0, e) + ') scale(' + mix(1.25, 1, e) + ')');
-            layers.forEach(function (g, i) {
-              var q = ease(clamp(p * 1.35 - i * 0.1));
-              g.setAttribute('transform', 'translate(0 ' + mix(14 + (3 - i) * THICK, OPEN[i], e) + ')');
-              g.querySelector('.closed').style.opacity = 1 - ease(clamp(p * 2.5));
-              g.querySelector('.label').style.opacity = clamp((q - 0.55) / 0.45);
-            });
-          }
-          function ask() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
-          window.addEventListener('scroll', ask, { passive: true });
-          window.addEventListener('resize', ask);
-          draw();
-        })();
-      </script>
+      <div id="nl-mark" class="nl-mark"></div>
     </div>
   </div>
+
+  <!-- What I do: the four layers of the NL, one fact each -->
+  <section id="what-i-do" class="layers-band" aria-labelledby="what-i-do-h">
+    <h2 id="what-i-do-h" class="sr-only">What I do</h2>
+    <a href="/work/building-deeper-relationships/"><h3>Strategy</h3><p>Rebuilt the planning program covering $500M+ in high-value client revenue.</p><div class="band-art" data-scene="strategy"></div></a>
+    <a href="#capabilities"><h3>Systems and AI</h3><p>2,000+ AI-built meeting briefs, and about $1.2M in outside build cost avoided.</p><div class="band-art" data-scene="systems"></div></a>
+    <a href="/work/territory-management/"><h3>Adoption</h3><p>3,000+ bankers use the coverage platform I built. None of them report to me.</p><div class="band-art" data-scene="adoption"></div></a>
+    <a href="#about"><h3>Teaching</h3><p>Finance and entrepreneurship at WKU since 2016, with 100+ students mentored.</p><div class="band-art" data-scene="teaching"></div></a>
+  </section>
+
+  <script src="/assets/js/nl-layers.js"></script>
+  <script src="/assets/js/nl-scenes.js"></script>
+  <script>
+    (function () {
+      var hero = document.getElementById('top'), hdr = document.querySelector('header'), mark = document.getElementById('nl-mark');
+      var pinned = matchMedia('(min-width: 769px) and (min-height: 640px)');
+      var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!calm) hero.classList.add('opens');
+      function progress() {
+        hero.style.setProperty('--hh', hdr.offsetHeight + 'px');
+        if (pinned.matches) return (scrollY - 10) / Math.min(640, innerHeight * 0.75);
+        // Phones: open as the picture rises through the screen
+        var r = mark.getBoundingClientRect(), vh = innerHeight;
+        return (vh * 0.8 - r.top) / (vh * 0.55);
+      }
+      nlLayers(mark, { progress: progress, layers: [
+        { name: 'Strategy', href: '#what-i-do' }, { name: 'Systems and AI', href: '#what-i-do' },
+        { name: 'Adoption', href: '#what-i-do' }, { name: 'Teaching', href: '#what-i-do' } ] });
+      document.querySelectorAll('.band-art').forEach(function (e) { nlScene(e, e.dataset.scene); });
+    })();
+  </script>
 
   <!-- Stats Section -->
   <section class="stats" aria-label="Highlights">

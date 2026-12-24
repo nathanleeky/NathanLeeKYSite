@@ -737,7 +737,7 @@ nav > a.nav-photo { display: flex; align-items: center; line-height: 0; }
 .sp-step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:center;min-height:430px;padding:40px;border-radius:8px;background:var(--c);transition:background-color .5s,color .5s}
 .sp-step h3{font-size:31px;line-height:1.12;letter-spacing:-.01em;margin-bottom:14px}.sp-step p{line-height:1.55}.sp-art{transition:opacity .5s,filter .5s}.sp-art svg{display:block;width:100%;height:auto;overflow:visible}
 /* Only applied once the script runs, so the page is complete without it. */
-.sp-spot .sp-step:not(.sp-on){background:#ece7de;color:#645e54}.sp-spot .sp-step:not(.sp-on) .sp-art{opacity:.38;filter:grayscale(1)}
+.sp-spot .sp-step:not(.sp-on){background:#ece7de;color:#645e54}.sp-spot .sp-step:not(.sp-on) .sp-art{filter:grayscale(1)}
 /* The cards use the video's own app style (Northbeam Coverage), not the site's. */
 .sp-card{background:#fff;border-radius:12px;box-shadow:0 1px 3px #4a3f2a1f,0 10px 26px #4a3f2a1c;color:#1d1f27;font-family:Inter,"IBM Plex Sans",sans-serif;letter-spacing:-.006em}
 .sp-nb{display:flex;align-items:center;gap:7px;padding:12px 20px;border-bottom:1px solid #ececec;font-size:15px;color:#6b6b70}.sp-nb b{color:#1d1f27}.sp-nb i{width:24px;height:24px;margin-right:3px;border-radius:6px;background:#1d1f27;color:#fff;font:700 13px/24px Inter,sans-serif;text-align:center}.sp-nb span{margin-left:auto;width:28px;height:28px;border-radius:50%;background:#edece6;color:#1d1f27;font:600 11px/28px Inter,sans-serif;text-align:center}
