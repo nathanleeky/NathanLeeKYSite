@@ -1005,6 +1005,8 @@ img.work-video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: co
   .career-extra { grid-template-columns: 1fr; }
 }
 .work-card > .work-video + h3 { margin-top: 28px; }
+/* Show the whole frame: its headline sits near the top edge */
+.work-card .work-video-full { object-fit: contain; background: var(--color-bg-soft); }
 </style>
 </head>
 <body>
@@ -1107,7 +1109,7 @@ img.work-video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: co
       <p class="work-intro">The first three are parts of one system. The program sets how we plan, AI gets people ready, and the coverage platform shows who should be involved.</p>
       <div class="work-grid">
         <article class="work-card">
-          <img class="work-video" src="images/video/bdr-results-poster.jpg" width="1280" height="720" loading="lazy" alt="Program results: internal client strategy sessions up 36 percent, external client cross-sell meetings up 13 percent, and fee income from top-tier clients up 8 percent against a 5 percent goal">
+          <video class="work-video work-video-full" src="images/video/bdr-process.mp4" poster="images/video/bdr-process-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Before: each person gathers prep alone, then sits through a quiet meeting. After: a prep package arrives first, everyone brings ideas, and the team leaves with one account plan."></video>
           <h3>Client Deepening Program</h3>
           <p class="work-outcome">I own the growth goal for a planning program that gets bankers and product partners working from one plan. Fee income grew 8% against a 5% goal, and strategy sessions are up 36%.</p>
           <ul class="work-stats">
