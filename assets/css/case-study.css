@@ -726,3 +726,35 @@ h3 { font-weight: 500; color: #1B1A17; }
 nav > a.nav-photo { display: flex; align-items: center; line-height: 0; }
 .nav-photo img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 0 0 1px #E4DFD4; }
 .nav-photo:focus-visible img { outline: 2px solid #1B1A17; outline-offset: 3px; }
+
+/* "How I did it" step spotlight (Territory case study). All classes are prefixed sp- so they can't clash with other pages. */
+.sp-how ul { margin: 0; padding: 0; list-style: none; }
+.sp-how p { margin: 0; }
+.sp-how h3 { margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 500; }
+.sp-how .sp-note { font-size: 14px; color: #5B574F; margin-top: 14px; }
+
+.sp-steps{display:grid;gap:18px;margin-top:32px}
+.sp-step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:center;min-height:430px;padding:40px;border-radius:8px;background:var(--c);transition:background-color .5s,color .5s}
+.sp-step h3{font-size:31px;line-height:1.12;letter-spacing:-.01em;margin-bottom:14px}.sp-step p{line-height:1.55}.sp-art{transition:opacity .5s,filter .5s}.sp-art svg{display:block;width:100%;height:auto;overflow:visible}
+/* Only applied once the script runs, so the page is complete without it. */
+.sp-spot .sp-step:not(.sp-on){background:#ece7de;color:#645e54}.sp-spot .sp-step:not(.sp-on) .sp-art{opacity:.38;filter:grayscale(1)}
+/* The cards use the video's own app style (Northbeam Coverage), not the site's. */
+.sp-card{background:#fff;border-radius:12px;box-shadow:0 1px 3px #4a3f2a1f,0 10px 26px #4a3f2a1c;color:#1d1f27;font-family:Inter,"IBM Plex Sans",sans-serif;letter-spacing:-.006em}
+.sp-nb{display:flex;align-items:center;gap:7px;padding:12px 20px;border-bottom:1px solid #ececec;font-size:15px;color:#6b6b70}.sp-nb b{color:#1d1f27}.sp-nb i{width:24px;height:24px;margin-right:3px;border-radius:6px;background:#1d1f27;color:#fff;font:700 13px/24px Inter,sans-serif;text-align:center}.sp-nb span{margin-left:auto;width:28px;height:28px;border-radius:50%;background:#edece6;color:#1d1f27;font:600 11px/28px Inter,sans-serif;text-align:center}
+.sp-art .sp-cap{font-size:12px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:#6b6b70}
+.sp-models{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.sp-models .sp-card{grid-column:span 2;padding:16px 14px 14px;text-align:center;font-size:15px;font-weight:600}.sp-models .sp-card:nth-child(4){grid-column:2/span 2}.sp-models svg{height:74px;margin-bottom:10px}
+.sp-art small{color:#6b6b70;font-size:14px;line-height:1.35}.sp-art b{font-weight:700}.sp-app .sp-ttl{margin:16px 20px 0}.sp-ttl{display:block;font-size:20px;line-height:1.25;margin:2px 0 4px}
+.sp-line,.sp-app li,.sp-chk li{display:flex;justify-content:space-between;align-items:center;gap:12px}.sp-p{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px;line-height:1.25}.sp-p small{display:block;font-weight:400}.sp-p i{flex:none;width:32px;height:32px;border-radius:50%;color:#1d1f27;font:600 11px/32px Inter,sans-serif;text-align:center}
+.sp-tag{background:#f3f2ee;border-radius:99px;padding:5px 13px;font-size:13px;font-weight:600;text-align:center}.sp-wait{background:#fdefc9;color:#76540c}.sp-ok{background:#e0f2e6;color:#186f4d}.sp-bt{background:#1d1f27;color:#fff;border-radius:99px;padding:10px 18px;font-size:14px;font-weight:600;text-align:center;white-space:nowrap}.sp-done{background:#186f4d}
+.sp-swap{display:inline-grid}.sp-swap>*{grid-area:1/1}.sp-swap.sp-full{display:grid;margin-top:14px}
+.sp-req{position:relative;padding:24px 26px}.sp-who{border-top:1px solid #ececec;margin-top:16px;padding-top:16px}.sp-cur{position:absolute;right:52px;bottom:4px;width:24px!important;opacity:0}.sp-log{margin:14px 0 0 56px;padding:16px 22px;font-size:16px;line-height:1.4}.sp-log b,.sp-log span{display:block}
+.sp-app{overflow:hidden}.sp-bar{background:#1d1f27;color:#fff;padding:13px 20px;font-size:15px;font-weight:600}.sp-art .sp-bar small{display:block;color:#b9bac2;margin-bottom:2px}.sp-find{display:flex;align-items:center;gap:10px;margin:12px 20px 6px;border:1.5px solid #1d1f27;border-radius:99px;padding:8px 16px;font-size:15px;font-weight:500}.sp-find svg{width:18px!important;flex:none}.sp-app ul{padding:0 20px}.sp-app li{border-bottom:1px solid #ececec;padding:6px 0}.sp-app .sp-p{width:46%}.sp-app .sp-p i{width:28px;height:28px;line-height:28px;font-size:11px}.sp-found{padding:12px 20px 14px;font-size:15px;font-weight:600;color:#186f4d}
+.sp-chk{overflow:hidden;margin-left:44px}.sp-chk ul{padding:4px 20px}.sp-chk li{padding:10px 0}.sp-chk li+li{border-top:1px solid #ececec}.sp-qtr{margin:16px 44px 0 0;padding:20px 24px 22px}.sp-nums{display:flex;gap:34px;margin-top:10px;font-size:14px;color:#6b6b70}.sp-nums b{display:block;font-size:22px;line-height:1.2;color:#1d1f27}
+/* Scenes: finished state is the default. Each plays once when its panel lights up. */
+.sp-hold{opacity:0}
+.sp-spot .sp-play .sp-a{animation:sp-pop .45s cubic-bezier(.2,.8,.3,1) var(--t) backwards}.sp-spot .sp-play .sp-hold{animation:sp-hold var(--t)}.sp-spot .sp-play .sp-type{animation:sp-type 1.1s steps(22) .4s backwards}.sp-spot .sp-play .sp-cur{animation:sp-cur 2.9s ease-in-out}
+@keyframes sp-pop{from{opacity:0;transform:translateY(16px)}}@keyframes sp-hold{0%,99%{opacity:1}}@keyframes sp-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes sp-cur{0%,18%{opacity:0;transform:translate(-190px,-110px)}28%{opacity:1}66%{transform:none}76%{opacity:1;transform:scale(.82)}84%{opacity:1;transform:none}100%{opacity:0}}
+@media(max-width:760px){.sp-step{grid-template-columns:minmax(0,1fr);gap:24px;padding:26px 20px;min-height:0;align-content:center}.sp-step h3{font-size:27px}.sp-models{gap:8px}.sp-nb{padding:11px 18px}.sp-art .sp-cap{font-size:11px}.sp-models .sp-card{font-size:12.5px;padding:12px 4px 10px}.sp-models svg{height:52px}.sp-log{margin-left:20px;padding:14px 16px}.sp-req{padding:18px}.sp-chk{margin-left:14px}.sp-qtr{margin-right:14px;padding:18px}.sp-p{font-size:14px;gap:8px}.sp-p small{font-size:12px!important}.sp-app .sp-p{flex:none;width:134px}.sp-app li{gap:8px}.sp-app li small{font-size:12.5px}.sp-app .sp-ttl,.sp-ttl{font-size:18px}.sp-found{font-size:14px}.sp-log small{font-size:13px}.sp-bar{font-size:14px}.sp-line{gap:8px}.sp-nums{gap:22px}.sp-bt{padding:9px 13px;font-size:13px}.sp-cur{right:36px}}
+@media(prefers-reduced-motion:reduce){.sp-step,.sp-step *{transition:none!important;animation:none!important}}
+
