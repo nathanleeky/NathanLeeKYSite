@@ -618,8 +618,9 @@ h3 { color: var(--color-text);}
 .cs-video {
   margin: 0 0 8px;}
 
-.cs-video video {
+.cs-video video, .cs-video > img {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   display: block;
@@ -769,3 +770,13 @@ nav > a.nav-photo { gap: 12px; text-decoration: none; }
 @media (max-width: 768px) { .nav-photo .nav-title { font-size: 13px; max-width: 200px; } }
 @media (min-width: 769px) and (max-width: 1023px) { .nav-photo .nav-title { display: none; } }
 @media (min-width: 1024px) { .nav-photo .nav-title { font-size: 14px; } }
+
+/* Contact text in the footer */
+.site-footer .contact-text { max-width: 560px; margin: 0 auto 20px; color: var(--color-text-muted); }
+
+/* A short aside under a list */
+.cs-section .cs-aside { margin-top: 16px; color: var(--color-text-muted); }
+
+/* Links inside running text are underlined so they stand out from the words around them */
+.cs-section p a, .sp-step p a { text-decoration: underline; text-underline-offset: 3px; }
+.cs-section .cs-list + p { margin-top: 16px; }
