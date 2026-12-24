@@ -1004,6 +1004,7 @@ img.work-video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: co
   .career-list li { grid-template-columns: 1fr; gap: 4px; }
   .career-extra { grid-template-columns: 1fr; }
 }
+.work-card > .work-video + h3 { margin-top: 28px; }
 </style>
 </head>
 <body>
@@ -1055,8 +1056,8 @@ img.work-video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: co
     <a href="#about"><h3>Teaching</h3><p>I teach finance and entrepreneurship at WKU, and I&rsquo;ve mentored 100+ students.</p><div class="band-art" data-scene="teaching"></div></a>
   </section>
 
-  <script src="/assets/js/nl-layers.js?v=20261224j"></script>
-  <script src="/assets/js/nl-scenes.js?v=20261224j"></script>
+  <script src="/assets/js/nl-layers.js?v=20261224k"></script>
+  <script src="/assets/js/nl-scenes.js?v=20261224k"></script>
   <script>
     (function () {
       var hero = document.getElementById('top'), hdr = document.querySelector('header'), mark = document.getElementById('nl-mark');
@@ -1094,7 +1095,7 @@ img.work-video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: co
       </div>
       <div class="stat">
         <div class="stat-number">2,000+</div>
-        <div class="stat-label">AI-built meeting briefs, each replacing 3 to 5 hours of prep</div>
+        <div class="stat-label">AI-built meeting briefs, each replacing 3 to 5 manual hours of prep per client</div>
       </div>
     </div>
   </section>
@@ -1106,19 +1107,17 @@ img.work-video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: co
       <p class="work-intro">The first three are parts of one system. The program sets how we plan, AI gets people ready, and the coverage platform shows who should be involved.</p>
       <div class="work-grid">
         <article class="work-card">
-          <video class="work-video" src="images/video/bdr-results.mp4" poster="images/video/bdr-results-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Program results: internal client strategy sessions up 36 percent, external client cross-sell meetings up 13 percent, and fee income from top-tier clients up 8 percent against a 5 percent goal"></video>
-          <p class="work-eyebrow">U.S. Bank, Program Leader</p>
-          <h3>Building Deeper Relationships</h3>
+          <img class="work-video" src="images/video/bdr-results-poster.jpg" width="1280" height="720" loading="lazy" alt="Program results: internal client strategy sessions up 36 percent, external client cross-sell meetings up 13 percent, and fee income from top-tier clients up 8 percent against a 5 percent goal">
+          <h3>Client Deepening Program</h3>
           <p class="work-outcome">I own the growth goal for a planning program that gets bankers and product partners working from one plan. Fee income grew 8% against a 5% goal, and strategy sessions are up 36%.</p>
           <ul class="work-stats">
             <li><strong>+8%</strong><span>fee income growth, against a 5% goal</span></li>
             <li><strong>+36%</strong><span>internal client strategy sessions</span></li>
           </ul>
-          <a class="work-link" href="/work/building-deeper-relationships/">Read the case study<span class="sr-only">: Building Deeper Relationships</span></a>
+          <a class="work-link" href="/work/building-deeper-relationships/">Read the case study<span class="sr-only">: Client Deepening Program</span></a>
         </article>
         <article class="work-card">
           <video class="work-video" src="images/video/bdr-home.mp4" poster="images/video/bdr-home-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="AI meeting brief illustration with sample client data. Before: planning had become a checklist, and building the client deck took 3 to 5 hours by hand. After: the prep package builds itself for each client meeting"></video>
-          <p class="work-eyebrow">U.S. Bank, Program Leader<span class="note-line">Illustration with sample data</span></p>
           <h3>AI Meeting Briefs</h3>
           <p class="work-outcome">Bankers get the client&rsquo;s numbers, the gaps, and a few ideas before each strategy session. Each one replaces three to five hours of manual prep, and 2,000+ have been delivered.</p>
           <ul class="work-stats">
@@ -1129,7 +1128,6 @@ img.work-video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: co
         </article>
         <article class="work-card">
           <video class="work-video" src="images/video/territory-home.mp4" poster="images/video/territory-home-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Territory platform illustration with sample data. Before: sales territories tracked in conflicting spreadsheets. After: one map of every territory, with a banker, Lee Grant, assigned to the Southeast territory for prospects with $25M to $50M in revenue"></video>
-          <p class="work-eyebrow">U.S. Bank, Program Lead &amp; Product Owner<span class="note-line">Illustration with sample data</span></p>
           <h3>Territory Management Platform</h3>
           <p class="work-outcome">3,000+ people now use one system to see who covers which clients. It also sets Salesforce client teams and controls access to client data. I led it, designed it, and built it in six months.</p>
           <ul class="work-stats">
@@ -1139,8 +1137,7 @@ img.work-video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: co
           <a class="work-link" href="/work/territory-management/">Read the case study<span class="sr-only">: Territory Management Platform</span></a>
         </article>
         <article class="work-card">
-          <img class="work-video" src="images/competitive-card.png" width="1280" height="720" loading="lazy" alt="Illustration of a quarterly competitor briefing: each competitor read through five lenses, AI, geographic expansion, wealth management, M&amp;A, and digital banking">
-          <p class="work-eyebrow">U.S. Bank<span class="note-line">Illustration</span></p>
+          <video class="work-video" src="images/video/competitive.mp4" poster="images/video/competitive-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Illustration of a quarterly competitor briefing: each competitor is read through five lenses, AI, geographic expansion, wealth management, M&amp;A, and digital banking, and every figure and quote is checked against the transcript"></video>
           <h3>Competitive Analysis</h3>
           <p class="work-outcome">Every quarter, I turn competitor earnings calls into a short read for executive leadership.</p>
           <ul class="work-stats">
@@ -1151,7 +1148,6 @@ img.work-video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: co
         </article>
         <article class="work-card">
           <video class="work-video" src="images/video/cc-home.mp4" poster="images/video/cc-home-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="CongregateClassroom: a student scans the class QR code to join the lesson, takes notes and opens resources, and sends the teacher a live question. Teachers build their own lessons or buy curriculum from the store"></video>
-          <p class="work-eyebrow">Side project, launched Dec 2026</p>
           <h3>CongregateClassroom</h3>
           <p class="work-outcome">A side project I co-founded and built. It replaces printed Bible class workbooks with interactive lessons, and 300 students were on it at launch.</p>
           <ul class="work-stats">
