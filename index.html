@@ -1022,44 +1022,17 @@
   nav > a.nav-photo { display: flex; align-items: center; line-height: 0; }
   .nav-photo img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 0 0 1px #E4DFD4; }
   .nav-photo:focus-visible img { outline: 2px solid #1B1A17; outline-offset: 3px; }
-  /* Hero: operating model, exploded view */
-  .ops { container-type: inline-size; width: 100%; margin: 0; }
-  .ops-stage { --u: calc(100cqw / 460); position: relative; height: calc(var(--u) * 510); }
-  .ops ol { list-style: none; margin: 0; padding: 0; }
-  .ops-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%;
-    transform: translateY(calc(var(--u) * var(--open)));
-    transition: transform 1.1s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--d); }
-  .ops-slab { position: absolute; left: calc(var(--u) * 40); top: calc(var(--u) * 294); width: calc(var(--u) * 210); height: calc(var(--u) * 210);
-    border-radius: calc(var(--u) * 14); background: var(--face); transform: rotateX(60deg) rotateZ(-45deg);
-    box-shadow: -1px 1px 0 var(--side), -2px 2px 0 var(--side), -3px 3px 0 var(--side), -4px 4px 0 var(--side), -5px 5px 0 var(--side),
-      -6px 6px 0 var(--side), -7px 7px 0 var(--side), -8px 8px 0 var(--side), -9px 9px 0 var(--side), -10px 10px 0 var(--side),
-      -16px 22px 30px rgba(40, 32, 20, 0.16); }
-  .ops-slab::after { content: ''; position: absolute; inset: 12%; border-radius: calc(var(--u) * 8); background: var(--mark); opacity: .9; }
-  .ops-label { position: absolute; left: calc(var(--u) * 300); top: calc(var(--u) * 372); width: calc(var(--u) * 160);
-    transition: opacity .6s ease; transition-delay: calc(var(--d) + .45s); }
-  .ops-label::before { content: ''; position: absolute; right: calc(100% + var(--u) * 8); top: calc(var(--u) * 11); width: calc(var(--u) * 34); border-top: 1px solid #8A8478; }
-  .ops-label b { display: block; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: max(17px, calc(var(--u) * 22)); line-height: 1.1; color: #1B1A17; }
-  .ops-label span { display: block; text-wrap: balance; font-size: max(12px, calc(var(--u) * 13.5)); line-height: 1.35; color: #5B574F; margin-top: 2px; }
-  .ops-l1 { --open: 0;    --d: .45s; --face: #EFEBE3; --side: #D6CFC2; z-index: 1;
-            --mark: radial-gradient(circle, #B9B1A3 1.6px, transparent 2px) 0 0 / 14px 14px; }
-  .ops-l2 { --open: -105;  --d: .3s;  --face: #F3EFE8; --side: #D9D2C6; z-index: 2;
-            --mark: repeating-linear-gradient(90deg, #C9C1B3 0 3px, transparent 3px 16px); }
-  .ops-l3 { --open: -210; --d: .15s; --face: #F7F5F0; --side: #DDD7CC; z-index: 3;
-            --mark: linear-gradient(#CFC8BB 0 0) 0 0 / 44% 40% no-repeat, linear-gradient(#CFC8BB 0 0) 100% 0 / 44% 40% no-repeat, linear-gradient(#CFC8BB 0 0) 0 100% / 100% 40% no-repeat; }
-  .ops-l4 { --open: -315; --d: 0s;   --face: #1F7A4D; --side: #155C39; z-index: 4;
-            --mark: linear-gradient(transparent, transparent); }
-  .ops.is-closed .ops-l1 { transform: translateY(0); }
-  .ops.is-closed .ops-l2 { transform: translateY(calc(var(--u) * -14)); }
-  .ops.is-closed .ops-l3 { transform: translateY(calc(var(--u) * -28)); }
-  .ops.is-closed .ops-l4 { transform: translateY(calc(var(--u) * -42)); }
-  .ops.is-closed .ops-label { opacity: 0; }
-  @media (max-width: 768px) { .ops { max-width: 420px; margin: 0 auto; } }
-  @container (max-width: 420px) {
-    .ops-slab { left: calc(var(--u) * 14); }
-    .ops-label { left: calc(var(--u) * 276); width: calc(var(--u) * 184); }
-    .ops-label::before { width: calc(var(--u) * 22); }
+  /* Hero: NL box that opens into the layers of an operating model */
+  .nl-box { display: block; width: 100%; max-width: 500px; height: auto; overflow: visible; justify-self: end; margin: 0; }
+  .nl-box .ln { font: 500 21px 'Newsreader', Georgia, serif; fill: #1B1A17; }
+  .nl-box .ld { font: 400 14px 'IBM Plex Sans', sans-serif; fill: #5B574F; }
+  .nl-box .closed { opacity: 0; }
+  @media (max-width: 768px) { .nl-box { justify-self: center; max-width: 400px; } }
+  /* While the box opens, the hero holds still on larger screens */
+  @media (min-width: 769px) and (min-height: 640px) {
+    .hero.opens { height: calc(100vh - var(--hh, 61px) + min(420px, 45vh)); padding: 0 48px; }
+    .hero.opens > .container { position: sticky; top: var(--hh, 61px); min-height: calc(100vh - var(--hh, 61px)); padding-top: 40px; padding-bottom: 40px; }
   }
-  @media (prefers-reduced-motion: reduce) { .ops-layer, .ops-label { transition: none; } }
 </style>
 </head>
 <body>
@@ -1100,28 +1073,56 @@
           <a href="#philosophy" class="btn btn-secondary">How I work</a>
         </div>
       </div>
-      <figure class="ops" aria-label="How I build an operating model, as four stacked layers">
-        <div class="ops-stage">
-          <ol>
-            <li class="ops-layer ops-l1"><div class="ops-slab" aria-hidden="true"></div><div class="ops-label"><b>Data</b><span>One source of truth</span></div></li>
-            <li class="ops-layer ops-l2"><div class="ops-slab" aria-hidden="true"></div><div class="ops-label"><b>Process</b><span>A standard way of working</span></div></li>
-            <li class="ops-layer ops-l3"><div class="ops-slab" aria-hidden="true"></div><div class="ops-label"><b>Tools</b><span>Salesforce, Power&nbsp;BI, AI prep packages</span></div></li>
-            <li class="ops-layer ops-l4"><div class="ops-slab" aria-hidden="true"></div><div class="ops-label"><b>Adoption</b><span>3,000+ bankers actually use it</span></div></li>
-          </ol>
-        </div>
-        <script>
-          (function (f) {
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            f.classList.add('is-closed');
-            var open = function () { setTimeout(function () { f.classList.remove('is-closed'); }, 400); };
-            if (!('IntersectionObserver' in window)) return open();
-            var io = new IntersectionObserver(function (e) {
-              if (e[0].isIntersecting) { io.disconnect(); open(); }
-            }, { threshold: 0.5 });
-            io.observe(f);
-          })(document.currentScript.parentNode);
-        </script>
-      </figure>
+      <svg id="nl-box" class="nl-box" viewBox="12 0 380 440" role="img" aria-labelledby="nl-box-t"><title id="nl-box-t">A box marked NL that opens into four layers. From the bottom up: ownership, who covers which client; rules, every change gets approved; tools, the coverage app and AI prep packages; adoption, 3,000+ bankers use it.</title><g id="nl-box-g">
+<g class="layer" transform="translate(0 302)"><path d="M20 48v20l95 48v-20z" fill="#D9D2C6"/><path d="M210 48v20l-95 48v-20z" fill="#E7E1D6"/><g class="closed"><path d="M20 48v20l95 48v-20z" fill="#134D31"/><path d="M210 48v20l-95 48v-20z" fill="#186640"/></g><path d="M115 0l95 48-95 48-95-48z" fill="#FBFAF7" stroke="#E4DFD4" stroke-width="1"/>
+<g transform="matrix(.95 .48 -.95 .48 115 0)"><g fill="#5B6FD6"><circle cx="16" cy="16" r="4.5"/><circle cx="29" cy="16" r="4.5"/><circle cx="42" cy="16" r="4.5"/><circle cx="16" cy="29" r="4.5"/><circle cx="29" cy="29" r="4.5"/><circle cx="42" cy="29" r="4.5"/><circle cx="16" cy="42" r="4.5"/><circle cx="29" cy="42" r="4.5"/><circle cx="42" cy="42" r="4.5"/></g><g fill="#E0A21B"><circle cx="58" cy="16" r="4.5"/><circle cx="71" cy="16" r="4.5"/><circle cx="84" cy="16" r="4.5"/><circle cx="58" cy="29" r="4.5"/><circle cx="71" cy="29" r="4.5"/><circle cx="84" cy="29" r="4.5"/><circle cx="58" cy="42" r="4.5"/><circle cx="71" cy="42" r="4.5"/><circle cx="84" cy="42" r="4.5"/></g><g fill="#E0644A"><circle cx="16" cy="58" r="4.5"/><circle cx="29" cy="58" r="4.5"/><circle cx="42" cy="58" r="4.5"/><circle cx="16" cy="71" r="4.5"/><circle cx="29" cy="71" r="4.5"/><circle cx="42" cy="71" r="4.5"/><circle cx="16" cy="84" r="4.5"/><circle cx="29" cy="84" r="4.5"/><circle cx="42" cy="84" r="4.5"/></g><g fill="#8A6FD1"><circle cx="58" cy="58" r="4.5"/><circle cx="71" cy="58" r="4.5"/><circle cx="84" cy="58" r="4.5"/><circle cx="58" cy="71" r="4.5"/><circle cx="71" cy="71" r="4.5"/><circle cx="84" cy="71" r="4.5"/><circle cx="58" cy="84" r="4.5"/><circle cx="71" cy="84" r="4.5"/><circle cx="84" cy="84" r="4.5"/></g></g>
+<g class="label"><text x="232" y="44" class="ln">Ownership</text><text x="232" y="65" class="ld">Who covers</text><text x="232" y="83" class="ld">which client</text></g></g>
+<g class="layer" transform="translate(0 206)"><path d="M20 48v20l95 48v-20z" fill="#D9D2C6"/><path d="M210 48v20l-95 48v-20z" fill="#E7E1D6"/><g class="closed"><path d="M20 48v20l95 48v-20z" fill="#134D31"/><path d="M210 48v20l-95 48v-20z" fill="#186640"/></g><path d="M115 0l95 48-95 48-95-48z" fill="#FBFAF7" stroke="#E4DFD4" stroke-width="1"/>
+<g transform="matrix(.95 .48 -.95 .48 115 0)"><path d="M18 74H50V28H78" fill="none" stroke="#8A8478" stroke-width="4"/><rect x="10" y="64" width="20" height="20" rx="3" fill="#fff" stroke="#8A8478" stroke-width="3"/><rect x="40" y="41" width="20" height="20" rx="3" fill="#fff" stroke="#8A8478" stroke-width="3"/><circle cx="80" cy="28" r="14" fill="#1F7A4D"/><path d="M73 28l5 6 9-11" fill="none" stroke="#fff" stroke-width="4"/></g>
+<g class="label"><text x="232" y="44" class="ln">Rules</text><text x="232" y="65" class="ld">Every change</text><text x="232" y="83" class="ld">gets approved</text></g></g>
+<g class="layer" transform="translate(0 110)"><path d="M20 48v20l95 48v-20z" fill="#D9D2C6"/><path d="M210 48v20l-95 48v-20z" fill="#E7E1D6"/><g class="closed"><path d="M20 48v20l95 48v-20z" fill="#134D31"/><path d="M210 48v20l-95 48v-20z" fill="#186640"/></g><path d="M115 0l95 48-95 48-95-48z" fill="#FBFAF7" stroke="#E4DFD4" stroke-width="1"/>
+<g transform="matrix(.95 .48 -.95 .48 115 0)"><rect x="12" y="12" width="76" height="76" rx="4" fill="#fff" stroke="#C9C1B3" stroke-width="2"/><rect x="12" y="12" width="76" height="14" fill="#1B1A17"/><rect x="18" y="33" width="20" height="48" fill="#E4DFD4"/><rect x="45" y="33" width="37" height="22" fill="#BFE0CC"/><rect x="45" y="62" width="37" height="5" fill="#D9D2C6"/><rect x="45" y="73" width="26" height="5" fill="#D9D2C6"/></g>
+<g class="label"><text x="232" y="44" class="ln">Tools</text><text x="232" y="65" class="ld">Coverage app and</text><text x="232" y="83" class="ld">AI prep packages</text></g></g>
+<g class="layer" transform="translate(0 14)"><path d="M20 48v20l95 48v-20z" fill="#134D31"/><path d="M210 48v20l-95 48v-20z" fill="#186640"/><g class="closed"><path d="M20 48v20l95 48v-20z" fill="#134D31"/><path d="M210 48v20l-95 48v-20z" fill="#186640"/></g><path d="M115 0l95 48-95 48-95-48z" fill="#1F7A4D" stroke="#E4DFD4" stroke-width="1"/>
+<g transform="matrix(.95 .48 -.95 .48 115 0)"><path d="M12 78V22h13l17 31V22h12v56H41L24 47v31zM62 22h13v44h16v12H62z" fill="#F7F5F0"/></g>
+<g class="label"><text x="232" y="44" class="ln">Adoption</text><text x="232" y="65" class="ld">3,000+ bankers use it</text></g></g>
+</g></svg>
+      <script>
+        // The box starts closed and opens with the scroll. Without this script, or with reduced motion on, it shows open.
+        (function () {
+          var svg = document.getElementById('nl-box'), box = document.getElementById('nl-box-g'), hero = document.getElementById('top');
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          var layers = [].slice.call(svg.querySelectorAll('.layer')), OPEN = [302, 206, 110, 14], THICK = 20;
+          var clamp = function (x) { return Math.max(0, Math.min(1, x)); }, ease = function (x) { return x * x * (3 - 2 * x); }, mix = function (a, b, p) { return a + (b - a) * p; };
+          var pinned = window.matchMedia('(min-width: 769px) and (min-height: 640px)');
+          var hdr = document.querySelector('header');
+          hero.classList.add('opens');
+          var queued = false;
+          function draw() {
+            queued = false;
+            hero.style.setProperty('--hh', hdr.offsetHeight + 'px');
+            var p;
+            if (pinned.matches) {
+              p = clamp((window.scrollY - 20) / Math.min(420, window.innerHeight * 0.45));
+            } else {
+              var r = svg.getBoundingClientRect(), vh = window.innerHeight;
+              p = clamp((vh * 0.75 - r.top) / (vh * 0.35));
+            }
+            var e = ease(p);
+            box.setAttribute('transform', 'translate(' + mix(54, 0, e) + ' ' + mix(100, 0, e) + ') scale(' + mix(1.25, 1, e) + ')');
+            layers.forEach(function (g, i) {
+              var q = ease(clamp(p * 1.35 - i * 0.1));
+              g.setAttribute('transform', 'translate(0 ' + mix(14 + (3 - i) * THICK, OPEN[i], e) + ')');
+              g.querySelector('.closed').style.opacity = 1 - ease(clamp(p * 2.5));
+              g.querySelector('.label').style.opacity = clamp((q - 0.55) / 0.45);
+            });
+          }
+          function ask() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
+          window.addEventListener('scroll', ask, { passive: true });
+          window.addEventListener('resize', ask);
+          draw();
+        })();
+      </script>
     </div>
   </div>
 
