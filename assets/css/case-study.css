@@ -758,3 +758,34 @@ nav > a.nav-photo { display: flex; align-items: center; line-height: 0; }
 @media(max-width:760px){.sp-step{grid-template-columns:minmax(0,1fr);gap:24px;padding:26px 20px;min-height:0;align-content:center}.sp-step h3{font-size:27px}.sp-models{gap:8px}.sp-nb{padding:11px 18px}.sp-art .sp-cap{font-size:11px}.sp-models .sp-card{font-size:12.5px;padding:12px 4px 10px}.sp-models svg{height:52px}.sp-log{margin-left:20px;padding:14px 16px}.sp-req{padding:18px}.sp-chk{margin-left:14px}.sp-qtr{margin-right:14px;padding:18px}.sp-p{font-size:14px;gap:8px}.sp-p small{font-size:12px!important}.sp-app .sp-p{flex:none;width:134px}.sp-app li{gap:8px}.sp-app li small{font-size:12.5px}.sp-app .sp-ttl,.sp-ttl{font-size:18px}.sp-found{font-size:14px}.sp-log small{font-size:13px}.sp-bar{font-size:14px}.sp-line{gap:8px}.sp-nums{gap:22px}.sp-bt{padding:9px 13px;font-size:13px}.sp-cur{right:36px}}
 @media(prefers-reduced-motion:reduce){.sp-step,.sp-step *{transition:none!important;animation:none!important}}
 
+
+/* "How I did it" cards for the Relationships case study. bd- classes are used only on that page. */
+/* The cards use the video's own style: Hanken Grotesk and its colors, not the site's. */
+.bd-card{background:#fff;border-radius:14px;box-shadow:0 12px 30px #3c342426,0 2px 6px #3c342412;color:#17181c;font-family:"Hanken Grotesk","IBM Plex Sans",sans-serif;font-size:16px;line-height:1.35}
+.bd-how .sp-art small{display:block;font-size:14.5px;color:#55565e}.bd-how .sp-art b{font-weight:700}.bd-ttl{display:block;font-size:22px;line-height:1.25}.bd-lab{display:block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6d6e76}
+.bd-navy{background:#1c1f30;color:#fff;border-radius:10px}
+/* 1. Tiers */
+.bd-tiers{padding:22px 24px 14px}.bd-tiers ul{margin-top:12px}.bd-tiers li{display:flex;align-items:center;gap:12px;height:54px;border-top:1px solid #efeee9;background:#fff;font-weight:600}.bd-tier{flex:none;width:58px;text-align:center;border-radius:99px;padding:4px 0;font-size:13.5px;font-weight:700}.bd-go{margin-left:auto;font-size:14px;font-weight:700;color:#1d7a55;white-space:nowrap}
+/* 2. Prep package */
+.bd-prep{position:relative;padding:22px 24px 24px}.bd-hd{display:grid;grid-template-columns:1fr auto;gap:10px;margin:14px 0 16px}.bd-hd .bd-navy{padding:13px 16px;font-size:18px;font-weight:700}.bd-yoy{background:#f3f2ec;border-radius:10px;padding:6px 16px}.bd-yoy small{font-size:12.5px}.bd-yoy b{color:#1d7a55;font-size:18px}
+.bd-two{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,12fr);gap:18px}.bd-gap{display:grid;grid-template-columns:66px 1fr 46px;gap:8px;align-items:center;margin-top:10px;font-size:14px;font-weight:600}.bd-gap em{font-style:normal;font-weight:400;text-align:right;color:#55565e}.bd-trk{height:8px;border-radius:9px;background:#f0efea}.bd-fill{display:block;height:100%;border-radius:9px;background:#40ad85;transform-origin:left}
+.bd-idea{display:flex;gap:7px;align-items:center;background:#f7f6f2;border-radius:8px;padding:6px 9px;margin-top:8px;font-size:13.5px;font-weight:600;line-height:1.25}.bd-idea i{flex:none;width:21px;height:21px;border-radius:50%;background:#17181c;color:#fff;font:700 12px/21px "Hanken Grotesk",sans-serif;text-align:center}
+.bd-sent{width:max-content;margin:-14px -14px 0 auto;position:relative;padding:11px 18px;font-weight:600;font-size:15px}.bd-sent b{display:block;font-size:28px;line-height:1.05;letter-spacing:-.03em}
+/* 3. Account plan */
+.bd-plan{padding:20px 22px 22px}.bd-quad{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.bd-quad div{border-radius:10px;padding:11px 14px 15px;font-weight:700;background:var(--b);color:var(--f)}.bd-quad span{display:block;height:7px;border-radius:9px;background:var(--l);margin-top:9px;transform-origin:left}.bd-quad span:nth-of-type(2){width:78%}.bd-quad span:nth-of-type(3){width:89%}
+.bd-team{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:14px}.bd-team .bd-card{display:flex;align-items:center;gap:8px;border-radius:99px;padding:6px 15px 6px 6px;font-size:15px;font-weight:700}.bd-team svg{width:30px!important;height:30px!important;flex:none;border-radius:50%}
+/* 4. Results */
+.bd-res{display:grid;grid-template-columns:148px minmax(0,1fr);gap:18px;align-items:center;padding:17px 22px;margin-top:12px}.bd-res:first-child{margin-top:0}.bd-num{font-size:42px;line-height:1;font-weight:700;letter-spacing:-.045em}.bd-yr{display:flex;align-items:center;gap:9px;margin-top:6px;font-size:13.5px;color:#6d6e76}.bd-yr i{display:block;height:9px;border-radius:9px;transform-origin:left}
+/* Scenes: finished state is the default. Each plays once when its panel lights up. */
+.sp-spot .sp-play .bd-grow{animation:bd-grow .8s cubic-bezier(.2,.8,.3,1) var(--t) backwards}.sp-spot .sp-play .bd-sort{animation:bd-sort 2.1s cubic-bezier(.6,0,.2,1)}
+@keyframes bd-grow{from{transform:scaleX(0)}}@keyframes bd-sort{0%,42%{transform:translateY(calc(var(--from)*54px))}}
+@media(max-width:900px){.bd-how .sp-step{grid-template-columns:minmax(0,1fr);gap:24px;padding:26px 20px;min-height:0;align-content:center}.bd-how .sp-step h3{font-size:27px}.bd-tiers{padding:18px 16px 8px}.bd-tiers li{gap:9px;font-size:15px}.bd-tier{width:50px;font-size:12.5px}.bd-go{font-size:13px}.bd-prep{padding:18px 16px}.bd-hd .bd-navy{padding:12px;font-size:16px}.bd-yoy{padding:5px 11px}.bd-two{grid-template-columns:1fr;gap:16px}.bd-sent{margin:-10px -6px 0 auto}.bd-plan{padding:16px}.bd-quad div{padding:9px 11px 13px;font-size:15px}.bd-res{grid-template-columns:98px minmax(0,1fr);gap:12px;padding:15px 16px}.bd-num{font-size:29px}.bd-res b{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.bd-how .sp-spot .sp-play *{animation:none!important}}
+
+
+/* Before a scene has played, it waits at its starting frame (set by the script, so no-JS and reduced motion show it finished). */
+.sp-spot .sp-wait .sp-a{opacity:0}
+.sp-spot .sp-wait .sp-hold{opacity:1}
+.sp-spot .sp-wait .sp-type{clip-path:inset(0 100% 0 0)}
+.sp-spot .sp-wait .bd-grow{transform:scaleX(0)}
+.sp-spot .sp-wait .bd-sort{transform:translateY(calc(var(--from)*54px))}

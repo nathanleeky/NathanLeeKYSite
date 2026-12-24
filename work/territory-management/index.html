@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/case-study.css">
+<link rel="stylesheet" href="/assets/css/case-study.css?v=20261224b">
 </head>
 <body>
 
@@ -150,7 +150,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/site.js"></script>
+<script src="/assets/js/site.js?v=20261224b"></script>
 <script>
   (function () {
     var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -176,11 +176,12 @@ steps.forEach((s, i) => { const r = s.getBoundingClientRect(), d = Math.max(r.to
 steps.forEach((s, i) => {
 const on = i === best, art = s.querySelector('.sp-art').getBoundingClientRect();
 s.classList.toggle('sp-on', on);
-// The scene starts once its picture is on screen, and resets when another panel takes over.
-if (!on) s.classList.remove('sp-play'); else if ((art.top + art.bottom) / 2 < innerHeight * 0.88) s.classList.add('sp-play');
+// Each scene waits at its start, plays once when its picture is on screen, then stays finished.
+if (on && s.classList.contains('sp-wait') && (art.top + art.bottom) / 2 < innerHeight * 0.88) { s.classList.remove('sp-wait'); s.classList.add('sp-play'); }
 });
 };
 const ask = () => { if (!queued) { queued = true; requestAnimationFrame(pick); } };
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) steps.forEach(s => s.classList.add('sp-wait'));
 pick(); box.classList.add('sp-spot');
 addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
 })();
