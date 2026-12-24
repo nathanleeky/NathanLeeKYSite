@@ -1109,7 +1109,7 @@ img.work-video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: co
       <p class="work-intro">The first three are parts of one system. The program sets how we plan, AI gets people ready, and the coverage platform shows who should be involved.</p>
       <div class="work-grid">
         <article class="work-card">
-          <video class="work-video work-video-full" src="images/video/bdr-process.mp4" poster="images/video/bdr-process-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Before: each person gathers prep alone, then sits through a quiet meeting. After: a prep package arrives first, everyone brings ideas, and the team leaves with one account plan."></video>
+          <video class="work-video work-video-full" src="images/video/bdr-process.mp4" poster="images/video/bdr-process-poster.jpg" muted loop playsinline preload="metadata" aria-label="Before: each person gathers prep alone, then sits through a quiet meeting. After: a prep package arrives first, everyone brings ideas, and the team leaves with one account plan."></video>
           <h3>Client Deepening Program</h3>
           <p class="work-outcome">I own the growth goal for a planning program that gets bankers and product partners working from one plan. Fee income grew 8% against a 5% goal, and strategy sessions are up 36%.</p>
           <ul class="work-stats">
@@ -1119,7 +1119,7 @@ img.work-video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: co
           <a class="work-link" href="/work/building-deeper-relationships/">Read the case study<span class="sr-only">: Client Deepening Program</span></a>
         </article>
         <article class="work-card">
-          <video class="work-video" src="images/video/bdr-home.mp4" poster="images/video/bdr-home-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="AI meeting brief illustration with sample client data. Before: planning had become a checklist, and building the client deck took 3 to 5 hours by hand. After: the prep package builds itself for each client meeting"></video>
+          <video class="work-video" src="images/video/bdr-home.mp4" poster="images/video/bdr-home-poster.jpg" muted loop playsinline preload="metadata" aria-label="AI meeting brief illustration with sample client data. Before: planning had become a checklist, and building the client deck took 3 to 5 hours by hand. After: the prep package builds itself for each client meeting"></video>
           <h3>AI Meeting Briefs</h3>
           <p class="work-outcome">Bankers get the client&rsquo;s numbers, the gaps, and a few ideas before each strategy session. Each one replaces three to five hours of manual prep, and 2,000+ have been delivered.</p>
           <ul class="work-stats">
@@ -1129,7 +1129,7 @@ img.work-video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: co
           <a class="work-link" href="/work/ai-meeting-briefs/">Read the case study<span class="sr-only">: AI Meeting Briefs</span></a>
         </article>
         <article class="work-card">
-          <video class="work-video" src="images/video/territory-home.mp4" poster="images/video/territory-home-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Territory platform illustration with sample data. Before: sales territories tracked in conflicting spreadsheets. After: one map of every territory, with a banker, Lee Grant, assigned to the Southeast territory for prospects with $25M to $50M in revenue"></video>
+          <video class="work-video" src="images/video/territory-home.mp4" poster="images/video/territory-home-poster.jpg" muted loop playsinline preload="metadata" aria-label="Territory platform illustration with sample data. Before: sales territories tracked in conflicting spreadsheets. After: one map of every territory, with a banker, Lee Grant, assigned to the Southeast territory for prospects with $25M to $50M in revenue"></video>
           <h3>Territory Management Platform</h3>
           <p class="work-outcome">3,000+ people now use one system to see who covers which clients. It also sets Salesforce client teams and controls access to client data. I led it, designed it, and built it in six months.</p>
           <ul class="work-stats">
@@ -1139,7 +1139,7 @@ img.work-video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: co
           <a class="work-link" href="/work/territory-management/">Read the case study<span class="sr-only">: Territory Management Platform</span></a>
         </article>
         <article class="work-card">
-          <video class="work-video" src="images/video/competitive.mp4" poster="images/video/competitive-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Illustration of a quarterly competitor briefing: each competitor is read through five lenses, AI, geographic expansion, wealth management, M&amp;A, and digital banking, and every figure and quote is checked against the transcript"></video>
+          <video class="work-video" src="images/video/competitive.mp4" poster="images/video/competitive-poster.jpg" muted loop playsinline preload="metadata" aria-label="Illustration of a quarterly competitor briefing: each competitor is read through five lenses, AI, geographic expansion, wealth management, M&amp;A, and digital banking, and every figure and quote is checked against the transcript"></video>
           <h3>Competitive Analysis</h3>
           <p class="work-outcome">Every quarter, I turn competitor earnings calls into a short read for executive leadership.</p>
           <ul class="work-stats">
@@ -1149,7 +1149,7 @@ img.work-video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: co
           <a class="work-link" href="/work/competitive-analysis/">Read the case study<span class="sr-only">: Competitive Analysis</span></a>
         </article>
         <article class="work-card">
-          <video class="work-video" src="images/video/cc-home.mp4" poster="images/video/cc-home-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="CongregateClassroom: a student scans the class QR code to join the lesson, takes notes and opens resources, and sends the teacher a live question. Teachers build their own lessons or buy curriculum from the store"></video>
+          <video class="work-video" src="images/video/cc-home.mp4" poster="images/video/cc-home-poster.jpg" muted loop playsinline preload="metadata" aria-label="CongregateClassroom: a student scans the class QR code to join the lesson, takes notes and opens resources, and sends the teacher a live question. Teachers build their own lessons or buy curriculum from the store"></video>
           <h3>CongregateClassroom</h3>
           <p class="work-outcome">A side project I co-founded and built. It replaces printed Bible class workbooks with interactive lessons, and 300 students were on it at launch.</p>
           <ul class="work-stats">
@@ -1342,15 +1342,24 @@ img.work-video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: co
 </script>
 
 <script>
+  // Case study videos wait until their card is on screen, then play from the start.
+  // Scrolled fully away, a video stops; when it comes back it starts over.
   (function () {
     var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    function apply() {
-      document.querySelectorAll('video[autoplay]').forEach(function (v) {
-        if (mq.matches) { v.pause(); } else { v.play().catch(function () {}); }
+    var vids = [].slice.call(document.querySelectorAll('video.work-video'));
+    var seen = new Map();
+    function start(v) { if (mq.matches) return; v.currentTime = 0; v.play().catch(function () {}); }
+    if (!('IntersectionObserver' in window)) { vids.forEach(start); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        if (e.intersectionRatio >= 0.5) { if (!seen.get(v)) { seen.set(v, true); start(v); } else if (v.paused && !mq.matches) { v.play().catch(function () {}); } }
+        else if (!e.isIntersecting) { v.pause(); seen.set(v, false); }
       });
-    }
-    apply();
-    if (mq.addEventListener) mq.addEventListener('change', apply);
+    }, { threshold: [0, 0.5] });
+    vids.forEach(function (v) { io.observe(v); });
+    function motion() { vids.forEach(function (v) { if (mq.matches) v.pause(); else if (seen.get(v)) v.play().catch(function () {}); }); }
+    if (mq.addEventListener) mq.addEventListener('change', motion);
   })();
 </script>
 </body>
