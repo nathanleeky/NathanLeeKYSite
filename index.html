@@ -1015,6 +1015,45 @@
   /* Footer links */
   .site-footer a { color: #1B1A17; }
 
+
+  /* Hero: operating model, exploded view */
+  .ops { container-type: inline-size; width: 100%; margin: 0; }
+  .ops-stage { --u: calc(100cqw / 460); position: relative; height: calc(var(--u) * 510); }
+  .ops ol { list-style: none; margin: 0; padding: 0; }
+  .ops-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+    transform: translateY(calc(var(--u) * var(--open)));
+    transition: transform 1.1s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--d); }
+  .ops-slab { position: absolute; left: calc(var(--u) * 40); top: calc(var(--u) * 294); width: calc(var(--u) * 210); height: calc(var(--u) * 210);
+    border-radius: calc(var(--u) * 14); background: var(--face); transform: rotateX(60deg) rotateZ(-45deg);
+    box-shadow: -1px 1px 0 var(--side), -2px 2px 0 var(--side), -3px 3px 0 var(--side), -4px 4px 0 var(--side), -5px 5px 0 var(--side),
+      -6px 6px 0 var(--side), -7px 7px 0 var(--side), -8px 8px 0 var(--side), -9px 9px 0 var(--side), -10px 10px 0 var(--side),
+      -16px 22px 30px rgba(40, 32, 20, 0.16); }
+  .ops-slab::after { content: ''; position: absolute; inset: 12%; border-radius: calc(var(--u) * 8); background: var(--mark); opacity: .9; }
+  .ops-label { position: absolute; left: calc(var(--u) * 300); top: calc(var(--u) * 372); width: calc(var(--u) * 160);
+    transition: opacity .6s ease; transition-delay: calc(var(--d) + .45s); }
+  .ops-label::before { content: ''; position: absolute; right: calc(100% + var(--u) * 8); top: calc(var(--u) * 11); width: calc(var(--u) * 34); border-top: 1px solid #8A8478; }
+  .ops-label b { display: block; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: max(17px, calc(var(--u) * 22)); line-height: 1.1; color: #1B1A17; }
+  .ops-label span { display: block; font-size: max(12px, calc(var(--u) * 13.5)); line-height: 1.35; color: #5B574F; margin-top: 2px; }
+  .ops-l1 { --open: 0;    --d: .45s; --face: #EFEBE3; --side: #D6CFC2; z-index: 1;
+            --mark: radial-gradient(circle, #B9B1A3 1.6px, transparent 2px) 0 0 / 14px 14px; }
+  .ops-l2 { --open: -105;  --d: .3s;  --face: #F3EFE8; --side: #D9D2C6; z-index: 2;
+            --mark: repeating-linear-gradient(90deg, #C9C1B3 0 3px, transparent 3px 16px); }
+  .ops-l3 { --open: -210; --d: .15s; --face: #F7F5F0; --side: #DDD7CC; z-index: 3;
+            --mark: linear-gradient(#CFC8BB 0 0) 0 0 / 44% 40% no-repeat, linear-gradient(#CFC8BB 0 0) 100% 0 / 44% 40% no-repeat, linear-gradient(#CFC8BB 0 0) 0 100% / 100% 40% no-repeat; }
+  .ops-l4 { --open: -315; --d: 0s;   --face: #1F7A4D; --side: #155C39; z-index: 4;
+            --mark: linear-gradient(transparent, transparent); }
+  .ops.is-closed .ops-l1 { transform: translateY(0); }
+  .ops.is-closed .ops-l2 { transform: translateY(calc(var(--u) * -14)); }
+  .ops.is-closed .ops-l3 { transform: translateY(calc(var(--u) * -28)); }
+  .ops.is-closed .ops-l4 { transform: translateY(calc(var(--u) * -42)); }
+  .ops.is-closed .ops-label { opacity: 0; }
+  @media (max-width: 768px) { .ops { max-width: 420px; margin: 0 auto; } }
+  @container (max-width: 420px) {
+    .ops-slab { left: calc(var(--u) * 14); }
+    .ops-label { left: calc(var(--u) * 276); width: calc(var(--u) * 184); }
+    .ops-label::before { width: calc(var(--u) * 22); }
+  }
+  @media (prefers-reduced-motion: reduce) { .ops-layer, .ops-label { transition: none; } }
 </style>
 </head>
 <body>
@@ -1055,9 +1094,28 @@
           <a href="#philosophy" class="btn btn-secondary">How I work</a>
         </div>
       </div>
-      <div class="hero-image">
-        <img src="images/nathan-professional.jpg" alt="Nathan Lee">
-      </div>
+      <figure class="ops" aria-label="How I build an operating model, as four stacked layers">
+        <div class="ops-stage">
+          <ol>
+            <li class="ops-layer ops-l1"><div class="ops-slab" aria-hidden="true"></div><div class="ops-label"><b>Data</b><span>One source of truth</span></div></li>
+            <li class="ops-layer ops-l2"><div class="ops-slab" aria-hidden="true"></div><div class="ops-label"><b>Process</b><span>A standard way of working</span></div></li>
+            <li class="ops-layer ops-l3"><div class="ops-slab" aria-hidden="true"></div><div class="ops-label"><b>Tools</b><span>Salesforce, Power BI, AI prep packages</span></div></li>
+            <li class="ops-layer ops-l4"><div class="ops-slab" aria-hidden="true"></div><div class="ops-label"><b>Adoption</b><span>3,000+ bankers actually use it</span></div></li>
+          </ol>
+        </div>
+        <script>
+          (function (f) {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            f.classList.add('is-closed');
+            var open = function () { setTimeout(function () { f.classList.remove('is-closed'); }, 400); };
+            if (!('IntersectionObserver' in window)) return open();
+            var io = new IntersectionObserver(function (e) {
+              if (e[0].isIntersecting) { io.disconnect(); open(); }
+            }, { threshold: 0.5 });
+            io.observe(f);
+          })(document.currentScript.parentNode);
+        </script>
+      </figure>
     </div>
   </div>
 
