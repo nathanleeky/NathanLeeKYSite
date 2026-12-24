@@ -1016,6 +1016,10 @@
   .site-footer a { color: #1B1A17; }
 
 
+
+  .hero-text .hero-kicker { display: flex; align-items: center; gap: 18px; }
+  .hero-avatar { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 1px #E4DFD4; }
+  @media (max-width: 768px) { .hero-avatar { width: 64px; height: 64px; } .hero-text .hero-kicker { gap: 14px; } }
   /* Hero: operating model, exploded view */
   .ops { container-type: inline-size; width: 100%; margin: 0; }
   .ops-stage { --u: calc(100cqw / 460); position: relative; height: calc(var(--u) * 510); }
@@ -1033,7 +1037,7 @@
     transition: opacity .6s ease; transition-delay: calc(var(--d) + .45s); }
   .ops-label::before { content: ''; position: absolute; right: calc(100% + var(--u) * 8); top: calc(var(--u) * 11); width: calc(var(--u) * 34); border-top: 1px solid #8A8478; }
   .ops-label b { display: block; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: max(17px, calc(var(--u) * 22)); line-height: 1.1; color: #1B1A17; }
-  .ops-label span { display: block; font-size: max(12px, calc(var(--u) * 13.5)); line-height: 1.35; color: #5B574F; margin-top: 2px; }
+  .ops-label span { display: block; text-wrap: balance; font-size: max(12px, calc(var(--u) * 13.5)); line-height: 1.35; color: #5B574F; margin-top: 2px; }
   .ops-l1 { --open: 0;    --d: .45s; --face: #EFEBE3; --side: #D6CFC2; z-index: 1;
             --mark: radial-gradient(circle, #B9B1A3 1.6px, transparent 2px) 0 0 / 14px 14px; }
   .ops-l2 { --open: -105;  --d: .3s;  --face: #F3EFE8; --side: #D9D2C6; z-index: 2;
@@ -1085,7 +1089,7 @@
   <div class="hero" id="top">
     <div class="container">
       <div class="hero-text">
-        <p>Revenue operations and go-to-market strategy</p>
+        <p class="hero-kicker"><img class="hero-avatar" src="images/nathan-avatar.jpg" width="80" height="80" alt="Photo of Nathan Lee">Revenue operations and go&#8209;to&#8209;market strategy</p>
         <h1>Nathan<br>Lee</h1>
         <h2>I turn messy processes into operating models and tools people actually use.</h2>
         <p class="hero-description">At U.S. Bank, that's meant a coverage platform 3,000+ bankers use and a planning program covering $500M+ in revenue from high-value clients.</p>
@@ -1099,7 +1103,7 @@
           <ol>
             <li class="ops-layer ops-l1"><div class="ops-slab" aria-hidden="true"></div><div class="ops-label"><b>Data</b><span>One source of truth</span></div></li>
             <li class="ops-layer ops-l2"><div class="ops-slab" aria-hidden="true"></div><div class="ops-label"><b>Process</b><span>A standard way of working</span></div></li>
-            <li class="ops-layer ops-l3"><div class="ops-slab" aria-hidden="true"></div><div class="ops-label"><b>Tools</b><span>Salesforce, Power BI, AI prep packages</span></div></li>
+            <li class="ops-layer ops-l3"><div class="ops-slab" aria-hidden="true"></div><div class="ops-label"><b>Tools</b><span>Salesforce, Power&nbsp;BI, AI prep packages</span></div></li>
             <li class="ops-layer ops-l4"><div class="ops-slab" aria-hidden="true"></div><div class="ops-label"><b>Adoption</b><span>3,000+ bankers actually use it</span></div></li>
           </ol>
         </div>
