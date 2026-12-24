@@ -1128,8 +1128,8 @@
     <a href="#about"><h3>Teaching</h3><p>Finance and entrepreneurship at WKU since 2016, with 100+ students mentored.</p><div class="band-art" data-scene="teaching"></div></a>
   </section>
 
-  <script src="/assets/js/nl-layers.js?v=20261224d"></script>
-  <script src="/assets/js/nl-scenes.js?v=20261224d"></script>
+  <script src="/assets/js/nl-layers.js?v=20261224e"></script>
+  <script src="/assets/js/nl-scenes.js?v=20261224e"></script>
   <script>
     (function () {
       var hero = document.getElementById('top'), hdr = document.querySelector('header'), mark = document.getElementById('nl-mark');
@@ -1141,9 +1141,9 @@
         if (pinned.matches) return scrollY / Math.min(760, innerHeight * 0.85);
         // Phones: wait until the whole box is on screen, then open as it rises
         var r = mark.getBoundingClientRect(), vh = innerHeight;
-        return (vh * 0.45 - r.top) / (vh * 0.5);
+        return (vh * 0.62 - r.top) / (vh * 0.48);
       }
-      nlLayers(mark, { progress: progress, hold: 0.14, layers: [
+      nlLayers(mark, { progress: progress, hold: function () { return pinned.matches ? 0.14 : 0.07; }, layers: [
         { name: 'Strategy', href: '#what-i-do' }, { name: 'Systems and AI', href: '#what-i-do' },
         { name: 'Adoption', href: '#what-i-do' }, { name: 'Teaching', href: '#what-i-do' } ] });
       document.querySelectorAll('.band-art').forEach(function (e) { nlScene(e, e.dataset.scene); });

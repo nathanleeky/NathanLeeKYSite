@@ -120,7 +120,7 @@ function nlLayers(host, opts) {
   if ((!track && !progress) || matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(1); return; }
   /* hold: the first part of the scroll keeps the NL closed. The drawing eases toward the scroll position so it moves smoothly. */
   let queued = false, cur = 0, goal = 0, raf = 0;
-  const shown = x => cl((x - hold) / (1 - hold));
+  const shown = x => { const h = typeof hold === 'function' ? hold() : hold; return cl((x - h) / (1 - h)); };
   const glide = () => { cur += (goal - cur) * 0.14; if (Math.abs(goal - cur) < 0.0015) cur = goal; draw(shown(cur)); raf = cur === goal ? 0 : requestAnimationFrame(glide); };
   const read = () => { queued = false; if (progress) { goal = cl(progress()); if (!raf) raf = requestAnimationFrame(glide); return; } const r = track.getBoundingClientRect(), d = r.height - innerHeight; draw(d > 0 ? cl(-r.top / d * 1.12) : 1); };
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(read); } };
