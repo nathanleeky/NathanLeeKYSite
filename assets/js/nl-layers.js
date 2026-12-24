@@ -48,8 +48,8 @@ function nlLayers(host, opts) {
       line('M7 14V76H21'); line('M10 70C15 68 17 50 19 20', { stroke: '#FFD66B', 'stroke-width': 2.2 });
       line('M31 24L52 55'); line('M44 54L52 55L51 45');
       line('M64 14H77M64 23H77M64 32H72'); line('M64 76V64M70.5 76V56M77 76V46', { stroke: '#8FD0F0', 'stroke-width': 3.6, 'stroke-linecap': 'butt' });
-      const t = el('text', { x: 101, y: 74.5, fill: '#F3F7F2', 'font-size': 10, 'font-family': 'Besley,Georgia,serif', 'font-style': 'italic' }, f); t.textContent = 'PV(1+r)';
-      const s = el('text', { x: 146, y: 69, fill: '#FFD66B', 'font-size': 8, 'font-family': 'Besley,Georgia,serif', 'font-style': 'italic' }, f); s.textContent = 'n';
+      const t = el('text', { x: 101, y: 74.5, fill: '#F3F7F2', 'font-size': 10, 'font-family': "'Source Serif 4',Georgia,serif", 'font-style': 'italic' }, f); t.textContent = 'PV(1+r)';
+      const s = el('text', { x: 146, y: 69, fill: '#FFD66B', 'font-size': 8, 'font-family': "'Source Serif 4',Georgia,serif", 'font-style': 'italic' }, f); s.textContent = 'n';
       const base = box(g, 103, 21, 13, 13, 7, '#14231C', '#14231C', '#0B1611');
       const cap = el('g', {}, g), c = (u, v) => P(u, v, H + 9);
       el('polygon', { points: [c(98, 16), c(121, 16), c(121, 39), c(98, 39)].join(' '), fill: '#30473D', stroke: '#6E8A7D', 'stroke-width': .8 }, cap);

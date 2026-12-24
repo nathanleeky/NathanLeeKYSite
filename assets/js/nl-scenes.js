@@ -56,7 +56,7 @@ function nlScene(host, name) {
     teaching() {
       floor('#A8703F'); el('polygon', { points: [P(13, 13), P(600, 13), P(600, 600), P(13, 600)].join(' '), fill: '#23382F' }, S); const g = plane(S);
       const ax = chalk(g, 'M184 66V124H242'), cu = chalk(g, 'M189 119C212 117 230 104 236 70', '#FFD66B', 4.5), un = chalk(g, 'M78 232H196', '#8FD0F0', 3.5);
-      const f = 'Besley,Georgia,serif', t = el('text', { x: 78, y: 220, fill: '#F3F7F2', 'font-size': 29, 'font-family': f, 'font-style': 'italic', textLength: 108, lengthAdjust: 'spacingAndGlyphs' }, g); t.textContent = 'PV(1+r)';
+      const f = "'Source Serif 4',Georgia,serif", t = el('text', { x: 78, y: 220, fill: '#F3F7F2', 'font-size': 29, 'font-family': f, 'font-style': 'italic', textLength: 108, lengthAdjust: 'spacingAndGlyphs' }, g); t.textContent = 'PV(1+r)';
       const n = el('text', { x: 189, y: 205, fill: '#FFD66B', 'font-size': 19, 'font-family': f, 'font-style': 'italic' }, g); n.textContent = 'n';
       const bk = [[62, 62, 86, 62, '#FF8F79', '#E2604A', '#F7F3EA'], [68, 58, 78, 60, '#6F9BE0', '#2F62B0', '#F7F3EA'], [64, 64, 80, 54, '#F6C64F', '#D19C2A', '#F7F3EA']].map(([u, v, w, d, a, b, c], i) => { const k = el('g', {}, S); return [k, box(k, u, v, w, d, 15, a, b, c, i * 15)]; });
       const cap = el('g', {}, S), base = box(el('g', {}, cap), 86, 74, 36, 36, 17, '#14231C', '#14231C', '#0B1611', 45), c = (u, v, h = 66) => P(u, v, h); base(1);
