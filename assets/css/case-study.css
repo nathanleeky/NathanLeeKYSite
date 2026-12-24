@@ -789,3 +789,12 @@ nav > a.nav-photo { display: flex; align-items: center; line-height: 0; }
 .sp-spot .sp-wait .sp-type{clip-path:inset(0 100% 0 0)}
 .sp-spot .sp-wait .bd-grow{transform:scaleX(0)}
 .sp-spot .sp-wait .bd-sort{transform:translateY(calc(var(--from)*54px))}
+
+/* Type scale: easier reading, clearer section titles */
+body { font-size: 17px; }
+.cs-section > p, .sp-step > div > p, .cs-list li { font-size: 17px; }
+.cs-section h2 { font-size: 40px; line-height: 1.1; letter-spacing: -0.01em; }
+.kpi span { font-size: 14px; }
+.foot-items span { display: inline-block; margin: 0 10px; }
+.footer-links { display: flex; justify-content: center; gap: 24px; }
+@media (max-width: 760px) { .cs-section h2 { font-size: 30px; } .cs-section > p, .sp-step > div > p, .cs-list li { font-size: 16px; } }

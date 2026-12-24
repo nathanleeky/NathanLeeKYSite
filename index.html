@@ -1052,6 +1052,29 @@
     .layers-band a { padding: 24px 0 0; }
     .layers-band p { font-size: 15px; }
   }
+
+  /* Type scale: easier reading, clearer section titles */
+  body { font-size: 17px; }
+  section > .container > h2, #about h2, #philosophy h2 { font-size: 42px; line-height: 1.1; letter-spacing: -0.01em; }
+  .hero-description, .work-intro, section > .container > p:nth-of-type(2), .book-desc, .site-footer p { font-size: 17px; }
+  .about-text p { font-size: 17px; line-height: 1.65; }
+  .capability-card h3, .philosophy-card h3 { font-size: 19px; }
+  .capability-card p, .philosophy-card p, .work-card .work-outcome, .quote-block, .tool-name { font-size: 16px; }
+  .layers-band p { font-size: 17px; }
+  .stat-label { font-size: 14px; }
+  .work-stats span { font-size: 13px; }
+  .btn, .btn-light, .work-link { font-size: 15px; }
+  /* One button shape */
+  .btn-light { border-radius: 6px; }
+  .work-eyebrow .note-line { display: block; margin-top: 2px; }
+  .foot-items span { display: inline-block; margin: 0 10px; }
+  .footer-links { display: flex; justify-content: center; gap: 24px; }
+  @media (max-width: 768px) {
+    section > .container > h2, #about h2, #philosophy h2 { font-size: 32px; }
+    .book-desc, .about-text p { font-size: 16px; }
+    .layers-band p { font-size: 16px; }
+    .stat-label { font-size: 13px; }
+  }
 </style>
 </head>
 <body>
@@ -1105,8 +1128,8 @@
     <a href="#about"><h3>Teaching</h3><p>Finance and entrepreneurship at WKU since 2016, with 100+ students mentored.</p><div class="band-art" data-scene="teaching"></div></a>
   </section>
 
-  <script src="/assets/js/nl-layers.js?v=20261224b"></script>
-  <script src="/assets/js/nl-scenes.js?v=20261224b"></script>
+  <script src="/assets/js/nl-layers.js?v=20261224c"></script>
+  <script src="/assets/js/nl-scenes.js?v=20261224c"></script>
   <script>
     (function () {
       var hero = document.getElementById('top'), hdr = document.querySelector('header'), mark = document.getElementById('nl-mark');
@@ -1156,36 +1179,36 @@
       <div class="work-grid">
         <article class="work-card">
           <video class="work-video" src="images/video/territory-home.mp4" poster="images/video/territory-home-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Territory platform illustration with sample data. Before: sales territories tracked in conflicting spreadsheets. After: one map of every territory, with a banker, Lee Grant, assigned to the Southeast territory for prospects with $25M to $50M in revenue"></video>
-          <p class="work-eyebrow">U.S. Bank · Program Lead &amp; Product Owner · Illustration with sample data</p>
+          <p class="work-eyebrow">U.S. Bank, Program Lead &amp; Product Owner<span class="note-line">Illustration with sample data</span></p>
           <h3>Territory Management Platform</h3>
           <p class="work-outcome">One system for who covers which clients. Used by 3,000+ bankers.</p>
           <ul class="work-stats">
             <li><strong>3,000+</strong><span>users</span></li>
             <li><strong>6 months</strong><span>to rollout</span></li>
           </ul>
-          <a class="work-link" href="/work/territory-management/">Read the case study<span class="sr-only">: Territory Management Platform</span> <span aria-hidden="true">→</span></a>
+          <a class="work-link" href="/work/territory-management/">Read the case study<span class="sr-only">: Territory Management Platform</span></a>
         </article>
         <article class="work-card">
           <video class="work-video" src="images/video/bdr-home.mp4" poster="images/video/bdr-home-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Relationship planning illustration with sample client data. Before: planning had become a checklist with overdue steps. After: a prep package builds itself for each client meeting"></video>
-          <p class="work-eyebrow">U.S. Bank · Program Leader · Illustration with sample data</p>
+          <p class="work-eyebrow">U.S. Bank, Program Leader<span class="note-line">Illustration with sample data</span></p>
           <h3>Building Deeper Relationships</h3>
           <p class="work-outcome">Rebuilt the bank's relationship-planning program. Bankers and product partners now plan together across thousands of relationships.</p>
           <ul class="work-stats">
             <li><strong>$500M+</strong><span>high-value client revenue, up 8% year over year</span></li>
             <li><strong>+36%</strong><span>internal client strategy sessions, year over year</span></li>
           </ul>
-          <a class="work-link" href="/work/building-deeper-relationships/">Read the case study<span class="sr-only">: Building Deeper Relationships</span> <span aria-hidden="true">→</span></a>
+          <a class="work-link" href="/work/building-deeper-relationships/">Read the case study<span class="sr-only">: Building Deeper Relationships</span></a>
         </article>
         <article class="work-card">
           <video class="work-video" src="images/video/cc-home.mp4" poster="images/video/cc-home-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="CongregateClassroom: a student scans the class QR code to join the lesson, takes notes and opens resources, and sends the teacher a live question. Teachers build their own lessons or buy curriculum from the store"></video>
-          <p class="work-eyebrow">Side project · Launched Dec 2026</p>
+          <p class="work-eyebrow">Side project, launched Dec 2026</p>
           <h3>CongregateClassroom</h3>
           <p class="work-outcome">Bible class, off paper. Interactive lessons instead of printed workbooks.</p>
           <ul class="work-stats">
             <li><strong>2</strong><span>publisher partners</span></li>
             <li><strong>300</strong><span>students at launch</span></li>
           </ul>
-          <a class="work-link" href="/work/congregate-classroom/">Read the case study<span class="sr-only">: CongregateClassroom</span> <span aria-hidden="true">→</span></a>
+          <a class="work-link" href="/work/congregate-classroom/">Read the case study<span class="sr-only">: CongregateClassroom</span></a>
         </article>
       </div>
     </div>
@@ -1330,10 +1353,9 @@
 <!-- Footer / Contact -->
 <footer class="site-footer" id="contact">
   <h2>Nathan Lee</h2>
-  <p>Nashville Area · (270) 681-8182 · <a href="mailto:NathanLeeKY@gmail.com">NathanLeeKY@gmail.com</a></p>
+  <p class="foot-items"><span>Nashville Area</span><span>(270) 681-8182</span><span><a href="mailto:NathanLeeKY@gmail.com">NathanLeeKY@gmail.com</a></span></p>
   <div class="footer-links">
     <a href="https://www.linkedin.com/in/nathanleeky" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
-    <span class="sep" aria-hidden="true">·</span>
     <a href="/assets/Nathan-Lee-Resume.pdf" target="_blank" rel="noopener" download>Download Resume<span class="sr-only"> (PDF, opens in a new tab)</span></a>
   </div>
 </footer>
