@@ -968,6 +968,17 @@ section.stats { max-width: none; }
 .book-promo { background: var(--color-bg-soft); color: var(--color-text); }
 .layers-band a, .layers-band a:nth-child(3) { color: var(--color-text); }
 .layers-band a:focus-visible, .nl-mark a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+
+/* Title beside the photo in the header */
+nav > a.nav-photo { gap: 12px; text-decoration: none; }
+.nav-photo .nav-title { font: 500 15px/1.3 var(--font-body); color: var(--color-text-muted); }
+.nav-photo:hover .nav-title { color: var(--color-text); }
+@media (max-width: 768px) { .nav-photo .nav-title { font-size: 13px; max-width: 200px; } }
+/* Between phone and wide desktop the full menu needs the room */
+@media (min-width: 769px) and (max-width: 1023px) { .nav-photo .nav-title { display: none; } }
+@media (min-width: 1024px) { .nav-photo .nav-title { font-size: 14px; } }
+/* The description keeps the look it had when the title sat above the name */
+.hero-text > .hero-description { color: var(--color-text-muted); font-size: 18px; margin-top: 18px; }
 </style>
 </head>
 <body>
@@ -976,7 +987,7 @@ section.stats { max-width: none; }
 
 <header>
   <nav aria-label="Main">
-    <a href="#top" class="nav-photo" aria-label="Nathan Lee, back to top"><img src="images/nathan-avatar.jpg" width="40" height="40" alt=""></a>
+    <a href="#top" class="nav-photo"><img src="images/nathan-avatar.jpg" width="40" height="40" alt="Nathan Lee"><span class="nav-title">Revenue operations and go&#8209;to&#8209;market strategy</span></a>
     <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
       <span></span>
       <span></span>
@@ -999,7 +1010,6 @@ section.stats { max-width: none; }
   <div class="hero" id="top">
     <div class="container">
       <div class="hero-text">
-        <p>Revenue operations and go&#8209;to&#8209;market strategy</p>
         <h1>Nathan<br>Lee</h1>
         <h2>I turn messy processes into operating models and tools people actually use.</h2>
         <p class="hero-description">At U.S. Bank, that's meant a coverage platform 3,000+ bankers use and a planning program covering $500M+ in revenue from high-value clients.</p>
@@ -1021,8 +1031,8 @@ section.stats { max-width: none; }
     <a href="#about"><h3>Teaching</h3><p>Finance and entrepreneurship at WKU since 2016, with 100+ students mentored.</p><div class="band-art" data-scene="teaching"></div></a>
   </section>
 
-  <script src="/assets/js/nl-layers.js?v=20261224h"></script>
-  <script src="/assets/js/nl-scenes.js?v=20261224h"></script>
+  <script src="/assets/js/nl-layers.js?v=20261224i"></script>
+  <script src="/assets/js/nl-scenes.js?v=20261224i"></script>
   <script>
     (function () {
       var hero = document.getElementById('top'), hdr = document.querySelector('header'), mark = document.getElementById('nl-mark');

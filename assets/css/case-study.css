@@ -761,3 +761,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-accent); 
 .cs-next:hover { border-color: var(--color-accent); }
 /* Step panels: inactive panels go to the soft background, text stays readable */
 .sp-spot .sp-step:not(.sp-on) { background: var(--color-bg-soft); color: var(--color-text-muted); }
+
+/* Title beside the photo in the header */
+nav > a.nav-photo { gap: 12px; text-decoration: none; }
+.nav-photo .nav-title { font: 500 15px/1.3 var(--font-body); color: var(--color-text-muted); }
+.nav-photo:hover .nav-title { color: var(--color-text); }
+@media (max-width: 768px) { .nav-photo .nav-title { font-size: 13px; max-width: 200px; } }
+@media (min-width: 769px) and (max-width: 1023px) { .nav-photo .nav-title { display: none; } }
+@media (min-width: 1024px) { .nav-photo .nav-title { font-size: 14px; } }
