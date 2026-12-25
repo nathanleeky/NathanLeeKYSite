@@ -1028,6 +1028,7 @@ img.work-video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: co
 .hero-text h1 { font-variation-settings: "opsz" 32; }
 /* The arrow sits at the bottom right, the way it points */
 .work-card > .work-link { justify-self: end; align-self: end; margin-top: -8px; }
+.about-photo img { height: auto; }
 </style>
 </head>
 <body>
@@ -1217,12 +1218,16 @@ img.work-video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: co
   <section id="about">
     <div class="container">
       <h2>Work. Teaching. Family.</h2>
-      <!-- TODO: add an original, unedited photo here (the old portrait was removed) -->
-      <div class="about-text">
+      <div class="about-grid">
+        <div class="about-photo">
+          <img src="images/nathan-personal.jpg" width="900" height="1200" loading="lazy" alt="Nathan Lee">
+        </div>
+        <div class="about-text">
         <p>I started on the banker side, supporting commercial clients. Then I ran the Salesforce platform bankers worked in. Now I lead strategy and revenue operations programs that help them grow.</p>
         <p>That path shapes how I work. I&rsquo;ve sat where the users sit, so I build things they&rsquo;ll want to use.</p>
         <p>I also teach finance and entrepreneurship at Western Kentucky University, where I&rsquo;ve mentored 100+ students.</p>
         <p>I&rsquo;m a husband and a dad, and my faith shapes how I lead. Outside work you&rsquo;ll find me in local coffee shops, on the pickleball court, or working through a thousand-page Brandon Sanderson novel.</p>
+      </div>
       </div>
     </div>
   </section>
