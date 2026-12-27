@@ -1029,6 +1029,8 @@ img.work-video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: co
 /* The arrow sits at the bottom right, the way it points */
 .work-card > .work-link { justify-self: end; align-self: end; margin-top: -8px; }
 .about-photo img { height: auto; }
+/* Show each card's whole video frame instead of zooming in to fill the column */
+.work-card .work-video { object-fit: contain; background: var(--color-bg-soft); }
 </style>
 </head>
 <body>
@@ -1169,7 +1171,7 @@ img.work-video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: co
           <a class="work-link" href="/work/competitive-analysis/"><span class="sr-only">Read the case study: Competitive Analysis</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
         <article class="work-card">
-          <video class="work-video" src="images/video/cc-home.mp4" poster="images/video/cc-home-start.jpg" data-end-poster="images/video/cc-home-poster.jpg" muted loop playsinline preload="metadata" aria-label="CongregateClassroom: a student scans the class QR code to join the lesson, takes notes and opens resources, and sends the teacher a live question. Teachers build their own lessons or buy curriculum from the store"></video>
+          <video class="work-video" src="images/video/cc-home.mp4?v=2" poster="images/video/cc-home-start.jpg" data-end-poster="images/video/cc-home-poster.jpg" muted loop playsinline preload="metadata" aria-label="CongregateClassroom: a student scans the class QR code to join the lesson, takes notes and opens resources, and sends the teacher a live question. Teachers build their own lessons or buy curriculum from the store"></video>
           <h3>CongregateClassroom</h3>
           <p class="work-outcome">A side project I co-founded and built. It replaces printed Bible class workbooks with interactive lessons, and 300 students were on it at launch.</p>
           <ul class="work-stats">
