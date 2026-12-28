@@ -795,3 +795,6 @@ nav > a.nav-photo { gap: 12px; text-decoration: none; }
 .cs-back:hover::before { transform: translateX(-3px); }
 .cs-hero .cs-kicker { color: var(--color-accent); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; }
 @media (prefers-reduced-motion: reduce) { .cs-back::before { transition: none; } }
+
+/* KPI numbers in the accent green; labels stay gray */
+.kpi strong { color: var(--color-accent); }
