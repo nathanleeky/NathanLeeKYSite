@@ -786,3 +786,12 @@ nav > a.nav-photo { gap: 12px; text-decoration: none; }
 .sp-spot .sp-step:not(.sp-on) { background-color: var(--color-bg-soft); }
 .sp-spot .sp-step:not(.sp-on) .sp-art { filter: none; }
 
+
+/* Top of case pages: green back link and a small green label, so the title stands out */
+.cs-hero { padding-top: 28px; }
+.cs-back { display: inline-flex; align-items: center; gap: 6px; color: var(--color-accent); font-size: 15px; font-weight: 600; text-decoration: none; margin-bottom: 28px; }
+.cs-back::before { content: "\2190"; font-size: 17px; line-height: 1; transition: transform .2s; }
+.cs-back:hover { color: var(--color-accent-hover); }
+.cs-back:hover::before { transform: translateX(-3px); }
+.cs-hero .cs-kicker { color: var(--color-accent); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; }
+@media (prefers-reduced-motion: reduce) { .cs-back::before { transition: none; } }
