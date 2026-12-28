@@ -780,3 +780,9 @@ nav > a.nav-photo { gap: 12px; text-decoration: none; }
 /* Links inside running text are underlined so they stand out from the words around them */
 .cs-section p a, .sp-step p a { text-decoration: underline; text-underline-offset: 3px; }
 .cs-section .cs-list + p { margin-top: 16px; }
+
+/* Step colors: each card fades straight from the page tint to its own color, no muddy blend in between */
+.sp-step { background: none; background-color: var(--c); transition: background-color .45s ease, color .45s ease; }
+.sp-spot .sp-step:not(.sp-on) { background-color: var(--color-bg-soft); }
+.sp-spot .sp-step:not(.sp-on) .sp-art { filter: none; }
+
